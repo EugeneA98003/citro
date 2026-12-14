@@ -1,0 +1,2625 @@
+<!doctype html>
+<html lang="uk">
+ <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Citroën C-Élysée 1.6 VTi — Автомобільні калькулятори</title>
+  <meta
+   name="description"
+   content="Інженерні калькулятори для Citroën C-Élysée 1.6 VTi: симулятор поїздки, вартість володіння (TCO) та окупність ГБО."
+  />
+  <meta property="og:title" content="Citroën C-Élysée 1.6 VTi — Автомобільні калькулятори" />
+  <meta
+   property="og:description"
+   content="Інженерні калькулятори для Citroën C-Élysée 1.6 VTi: симулятор поїздки, вартість володіння (TCO) та окупність ГБО."
+  />
+  <meta property="og:type" content="website" />
+  <script>
+(function () {
+ try {
+  var saved = localStorage.getItem('theme');
+  var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  if (saved === 'dark' || (!saved && prefersDark)) {
+   document.documentElement.classList.add('dark');
+  }
+ } catch (e) {}
+})();
+  </script>
+  <style>
+:root { --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; --font-mono: var(--font-sans); --bg-page: #f8fafc; --bg-surface: #ffffff; --bg-subtle: #f1f5f9; --bg-inset: rgba(248, 250, 252, 0.9); --bg-input: rgba(241, 245, 249, 0.85); --bg-hover: #f8fafc; --border: #e2e8f0; --border-strong: #cbd5e1; --text-primary: #0f172a; --text-secondary: #334155; --text-muted: #64748b; --slider-track: #cbd5e1; --thumb-border: #ffffff; --orange: #ea580c; --orange-text: #ea580c; --orange-soft: rgba(255, 247, 237, 0.75); --sky: #0284c7; --sky-text: #0284c7; --sky-soft: rgba(240, 249, 255, 0.7); --emerald-text: #059669; --emerald-strong: #047857; --emerald-bg: rgba(236, 253, 245, 0.75); --emerald-border: #6ee7b7; --amber-text: #d97706; --amber-bg: rgba(255, 251, 235, 0.85); --amber-border: #fcd34d; --rose-text: #e11d48; --rose-strong: #be123c; --rose-bg: rgba(255, 241, 242, 0.75); --rose-border: #fda4af; }
+html.dark { --bg-page: #020617; --bg-surface: #0f172a; --bg-subtle: #020617; --bg-inset: rgba(2, 6, 23, 0.6); --bg-input: rgba(30, 41, 59, 0.8); --bg-hover: rgba(30, 41, 59, 0.45); --border: #1e293b; --border-strong: #334155; --text-primary: #f1f5f9; --text-secondary: #cbd5e1; --text-muted: #94a3b8; --slider-track: #334155; --thumb-border: #0f172a; --orange-text: #fb923c; --orange-soft: rgba(67, 20, 7, 0.25); --sky-text: #38bdf8; --sky-soft: rgba(8, 47, 73, 0.25); --emerald-text: #34d399; --emerald-strong: #34d399; --emerald-bg: rgba(2, 44, 34, 0.28); --emerald-border: rgba(6, 95, 70, 0.7); --amber-text: #fbbf24; --amber-bg: rgba(69, 26, 3, 0.35); --amber-border: rgba(146, 64, 14, 0.7); --rose-text: #fb7185; --rose-strong: #fb7185; --rose-bg: rgba(76, 5, 25, 0.28); --rose-border: rgba(159, 18, 57, 0.7); }
+*, *::before, *::after { box-sizing: border-box; }
+html { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+body { margin: 0; min-height: 100vh; background-color: var(--bg-page); color: var(--text-primary); line-height: 1.5; }
+button, input, select { font-family: inherit; color: inherit; }
+input[type="number"]::-webkit-inner-spin-button, input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+input[type="number"] { -moz-appearance: textfield; }
+.hidden { display: none !important; }
+.mono { font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+.app-header { border-bottom: 1px solid var(--border); background-color: var(--bg-surface); }
+.header-inner { max-width: 1320px; margin: 0 auto; padding: 0.75rem 1rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+@media (min-width: 640px) { .header-inner { gap: 2rem; }
+}
+.brand-title { font-size: 1rem; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; flex-shrink: 0; }
+.tablist { display: flex; align-items: center; gap: 0.25rem; border-radius: 0.5rem; border: 1px solid var(--border); background-color: var(--bg-subtle); padding: 0.25rem; overflow-x: auto; }
+.tab-btn { border: none; background: transparent; padding: 0.375rem 0.75rem; border-radius: 0.375rem; font-size: 0.75rem; font-weight: 600; color: var(--text-muted); white-space: nowrap; flex-shrink: 0; cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease; }
+.tab-btn:hover { color: var(--text-primary); }
+.tab-btn.active { background-color: var(--bg-surface); color: var(--text-primary); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08); }
+html.dark .tab-btn.active { background-color: #1e293b; }
+.header-actions { display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; }
+.theme-btn { display: inline-flex; align-items: center; gap: 0.375rem; padding: 0.375rem 0.75rem; border-radius: 0.5rem; border: 1px solid var(--border); background-color: var(--bg-surface); font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); white-space: nowrap; flex-shrink: 0; cursor: pointer; transition: border-color 0.15s ease; }
+.theme-btn:hover { border-color: var(--orange); }
+.theme-btn svg { width: 1rem; height: 1rem; }
+.theme-label { display: none; }
+@media (min-width: 640px) { .theme-label { display: inline; }
+}
+.app-main { max-width: 1320px; margin: 0 auto; padding: 1.25rem 1rem 2.5rem; }
+.stack-4 > * + * { margin-top: 1rem; }
+.stack-3 > * + * { margin-top: 0.75rem; }
+.stack-2 > * + * { margin-top: 0.5rem; }
+.stack-1-5 > * + * { margin-top: 0.375rem; }
+.top-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.caption { margin: 0; font-size: 0.75rem; color: var(--text-muted); }
+.calc-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; align-items: start; }
+@media (min-width: 1024px) { .calc-grid { grid-template-columns: 400px minmax(0, 1fr); }
+}
+.kpi-grid-4 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+@media (min-width: 640px) { .kpi-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1280px) { .kpi-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.625rem; }
+.grid-2-sm { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+@media (min-width: 640px) { .grid-2-sm { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.375rem; }
+.grid-3-gap-2 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+.grid-3-sm { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.625rem; }
+@media (min-width: 640px) { .grid-3-sm { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.grid-4-presets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.375rem; }
+@media (min-width: 640px) { .grid-4-presets { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.375rem; }
+.card { border-radius: 0.75rem; border: 1px solid var(--border); background-color: var(--bg-surface); padding: 1rem; }
+.card-flush { border-radius: 0.75rem; border: 1px solid var(--border); background-color: var(--bg-surface); overflow: hidden; }
+.card-header { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.kpi-card { border-radius: 0.75rem; border: 1px solid var(--border); background-color: var(--bg-surface); padding: 0.875rem 1rem; }
+.kpi-label { font-size: 0.75rem; font-weight: 500; color: var(--text-muted); }
+.kpi-value { margin-top: 0.25rem; font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; }
+.kpi-sub { margin-top: 0.25rem; font-size: 0.75rem; color: var(--text-muted); }
+.inset-box { border-radius: 0.5rem; background-color: var(--bg-inset); padding: 0.75rem; }
+.inset-box-sm { border-radius: 0.5rem; background-color: var(--bg-inset); padding: 0.625rem; }
+.inset-box-sky { border-radius: 0.5rem; background-color: var(--sky-soft); padding: 0.75rem; }
+.inset-box-orange { border-radius: 0.5rem; background-color: var(--orange-soft); padding: 0.875rem; }
+.section-title { margin: 0; font-size: 0.875rem; font-weight: 600; color: var(--text-primary); }
+.flex-between { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.flex-wrap-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.flex-wrap-gap { display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem; }
+.seg-group { display: inline-flex; align-items: center; gap: 0.25rem; border-radius: 0.5rem; border: 1px solid var(--border); background-color: var(--bg-subtle); padding: 0.25rem; }
+.seg-btn { border: none; background: transparent; padding: 0.375rem 0.75rem; border-radius: 0.375rem; font-size: 0.75rem; font-weight: 600; color: var(--text-muted); white-space: nowrap; flex-shrink: 0; cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease; }
+.seg-btn:hover { color: var(--text-primary); }
+.seg-btn.active-orange { background-color: var(--orange); color: #ffffff; }
+.seg-btn.active-sky { background-color: var(--sky); color: #ffffff; }
+.choice-btn { border: 1px solid var(--border-strong); background-color: var(--bg-inset); color: var(--text-secondary); border-radius: 0.5rem; padding: 0.5rem 0.5rem; font-size: 0.75rem; font-weight: 600; text-align: center; cursor: pointer; white-space: nowrap; transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease; }
+.choice-btn:hover { border-color: var(--orange); }
+.choice-btn.active-orange { background-color: var(--orange); border-color: var(--orange); color: #ffffff; }
+.choice-btn.active-sky { background-color: var(--sky); border-color: var(--sky); color: #ffffff; }
+.preset-btn { padding: 0.375rem 0.75rem; border-radius: 0.5rem; border: 1px solid var(--border); background-color: var(--bg-surface); color: var(--text-secondary); font-size: 0.75rem; font-weight: 600; white-space: nowrap; flex-shrink: 0; cursor: pointer; transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease; }
+.preset-btn:hover { border-color: var(--orange); }
+.preset-btn.active-orange { background-color: var(--orange); border-color: var(--orange); color: #ffffff; }
+.link-btn { border: none; background: transparent; padding: 0; font-size: 0.75rem; font-weight: 500; color: var(--sky-text); cursor: pointer; }
+.link-btn:hover { text-decoration: underline; }
+.field-row { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; font-size: 0.8125rem; color: var(--text-secondary); }
+.field-label { font-weight: 500; }
+.num-pill { display: inline-flex; align-items: center; gap: 0.375rem; border-radius: 0.5rem; border: 1px solid var(--border-strong); background-color: var(--bg-input); padding: 0.25rem 0.625rem; }
+.num-pill:focus-within { border-color: var(--orange); }
+.num-input { width: 5rem; border: none; background: transparent; text-align: right; font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; font-size: 0.8125rem; font-weight: 600; color: var(--text-primary); outline: none; }
+.num-input-full { width: 100%; border: none; background: transparent; text-align: right; font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; font-size: 0.75rem; font-weight: 600; color: var(--text-primary); outline: none; }
+.num-input-lg { width: 100%; border: none; background: transparent; font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; font-size: 0.875rem; font-weight: 700; color: var(--text-primary); outline: none; }
+.select-field { width: 100%; border-radius: 0.5rem; border: 1px solid var(--border-strong); background-color: var(--bg-inset); padding: 0.5rem 0.625rem; font-size: 0.75rem; font-weight: 500; color: var(--text-primary); outline: none; }
+.select-field:focus { border-color: var(--orange); }
+.range-slider { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 999px; cursor: pointer; outline: none; display: block; }
+.range-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 17px; height: 17px; border-radius: 50%; background: var(--thumb-color, #ea580c); border: 2px solid var(--thumb-border); box-shadow: 0 1px 4px rgba(15, 23, 42, 0.35); transition: transform 0.12s ease; }
+.range-slider::-webkit-slider-thumb:hover { transform: scale(1.12); }
+.range-slider::-moz-range-thumb { width: 17px; height: 17px; border-radius: 50%; background: var(--thumb-color, #ea580c); border: 2px solid var(--thumb-border); box-shadow: 0 1px 4px rgba(15, 23, 42, 0.35); transition: transform 0.12s ease; }
+.check-row { display: flex; align-items: flex-start; gap: 0.625rem; border-radius: 0.5rem; background-color: var(--bg-inset); padding: 0.75rem; cursor: pointer; }
+.check-row-center { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; border-radius: 0.5rem; background-color: var(--bg-inset); padding: 0.75rem; cursor: pointer; }
+.check-input { width: 1rem; height: 1rem; accent-color: var(--sky); cursor: pointer; flex-shrink: 0; }
+.progress-track { height: 0.625rem; width: 100%; border-radius: 999px; background-color: var(--bg-subtle); overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #10b981, #0ea5e9, #f59e0b); transition: width 0.2s ease; }
+.table-scroll { overflow-x: auto; max-height: 20rem; overflow-y: auto; }
+.table-scroll-x { overflow-x: auto; }
+table.data-table { width: 100%; border-collapse: collapse; font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; font-size: 0.75rem; color: var(--text-primary); }
+table.data-table thead { position: sticky; top: 0; background-color: var(--bg-subtle); color: var(--text-muted); z-index: 1; }
+table.data-table th { padding: 0.5rem 0.75rem; font-weight: 600; border-bottom: 1px solid var(--border); white-space: nowrap; }
+table.data-table td { padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--border); white-space: nowrap; }
+table.data-table tbody tr:last-child td { border-bottom: none; }
+table.data-table tbody tr:hover { background-color: var(--bg-hover); }
+.chart-wrap { border-radius: 0.5rem; background-color: var(--bg-inset); padding: 0.5rem; }
+.chart-svg { width: 100%; height: 15rem; display: block; user-select: none; }
+.chart-svg-tall { height: 17rem; }
+.chart-hover-bar { margin-top: 0.375rem; padding-top: 0.5rem; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; font-size: 0.75rem; font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; color: var(--text-secondary); }
+.legend-dot { display: inline-block; width: 0.625rem; height: 0.625rem; border-radius: 0.125rem; }
+.verdict-banner { border-radius: 0.75rem; border: 1px solid var(--emerald-border); background-color: var(--emerald-bg); padding: 1rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+.verdict-banner.warn { border-color: var(--amber-border); background-color: var(--amber-bg); }
+.verdict-banner.danger { border-color: var(--rose-border); background-color: var(--rose-bg); }
+.verdict-badge { border-radius: 0.5rem; background-color: rgba(255, 255, 255, 0.85); padding: 0.625rem 1rem; text-align: right; }
+html.dark .verdict-badge { background-color: rgba(15, 23, 42, 0.85); }
+.warning-box { border-radius: 0.5rem; background-color: var(--amber-bg); padding: 0.5rem 0.75rem; font-size: 0.75rem; font-weight: 500; color: var(--amber-text); }
+.text-xs { font-size: 0.75rem; }
+.text-11 { font-size: 0.6875rem; }
+.text-sm { font-size: 0.875rem; }
+.text-lg { font-size: 1.125rem; }
+.text-xl { font-size: 1.25rem; }
+.font-medium { font-weight: 500; }
+.font-semibold { font-weight: 600; }
+.font-bold { font-weight: 700; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+.text-muted { color: var(--text-muted); }
+.text-secondary { color: var(--text-secondary); }
+.text-primary { color: var(--text-primary); }
+.text-orange { color: var(--orange-text); }
+.text-sky { color: var(--sky-text); }
+.text-emerald { color: var(--emerald-text); }
+.text-emerald-strong { color: var(--emerald-strong); }
+.text-amber { color: var(--amber-text); }
+.text-rose { color: var(--rose-text); }
+.text-rose-strong { color: var(--rose-strong); }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.block { display: block; }
+.inline-flex-gap { display: inline-flex; align-items: center; gap: 0.375rem; }
+.svg-grid-line { stroke: var(--border); stroke-width: 1; }
+.svg-axis-label { fill: var(--text-muted); font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; font-size: 11px; }
+</style>
+ </head>
+ <body>
+  <header class="app-header">
+   <div class="header-inner">
+    <span class="brand-title">Citroën C-Élysée 1.6 VTi</span>
+    <nav role="tablist" aria-label="Розділи калькуляторів" class="tablist">
+    <button type="button" role="tab" aria-selected="true" class="tab-btn active" data-tab="trip">
+    В дорозі
+    </button>
+    <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tab="tco">
+    Вартість володіння
+    </button>
+    <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tab="gbo">
+    Калькулятор ГБО
+    </button>
+    </nav>
+    <div class="header-actions">
+    <button type="button" id="fullscreen-toggle" class="theme-btn" aria-label="Увімкнути повний екран" title="На весь екран">
+    <svg id="fs-icon-enter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 3H5a2 2 0 0 0-2 2v3" />
+    <path d="M21 8V5a2 2 0 0 0-2-2h-3" />
+    <path d="M3 16v3a2 2 0 0 0 2 2h3" />
+    <path d="M16 21h3a2 2 0 0 0 2-2v-3" />
+    </svg>
+    <svg id="fs-icon-exit" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 3v3a2 2 0 0 1-2 2H3" />
+    <path d="M21 8h-3a2 2 0 0 1-2-2V3" />
+    <path d="M3 16h3a2 2 0 0 1 2 2v3" />
+    <path d="M16 21v-3a2 2 0 0 1 2-2h3" />
+    </svg>
+    <span id="fs-label" class="theme-label">Екран</span>
+    </button>
+    <button type="button" id="theme-toggle" class="theme-btn" aria-label="Увімкнути темну тему" title="Темна тема">
+    <svg id="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+    </svg>
+    <svg id="theme-icon-sun" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2v2" />
+    <path d="M12 20v2" />
+    <path d="m4.93 4.93 1.41 1.41" />
+    <path d="m17.66 17.66 1.41 1.41" />
+    <path d="M2 12h2" />
+    <path d="M20 12h2" />
+    <path d="m6.34 17.66-1.41 1.41" />
+    <path d="m19.07 4.93-1.41 1.41" />
+    </svg>
+    <span id="theme-label" class="theme-label">Темна</span>
+    </button>
+    </div>
+   </div>
+  </header>
+  <main class="app-main">
+   <!-- ==================== TAB 1: TRIP CALCULATOR ==================== -->
+   <div id="panel-trip" class="stack-4">
+    <div class="top-bar">
+    <p id="trip-subtitle" class="caption">
+    Симулятор витрат часу, пального та обертів двигуна · Бак 50 л · 115 к.с. (EC5)
+    </p>
+    <div class="seg-group">
+    <button type="button" id="trip-mode-single" class="seg-btn active-orange">Одне авто</button>
+    <button type="button" id="trip-mode-compare" class="seg-btn">Порівняння (А vs Б)</button>
+    </div>
+    </div>
+    <div class="calc-grid">
+    <!-- Left column -->
+    <div class="stack-4">
+    <!-- 1. Маршрут -->
+    <section class="card stack-3">
+    <div class="flex-between">
+    <h2 class="section-title">1. Маршрут та відстань</h2>
+    <span id="trip-route-name" class="text-xs mono text-sky font-medium">Харків — Львів</span>
+    </div>
+    <div id="trip-route-presets" class="grid-4-presets"></div>
+    <div class="stack-1-5">
+    <div class="field-row">
+    <label for="trip-distance" class="field-label">Дистанція поїздки</label>
+    <div class="num-pill">
+    <input id="trip-distance" type="number" min="20" max="5000" step="5" value="1025" class="num-input" />
+    <span class="text-xs text-muted">км</span>
+    </div>
+    </div>
+    <input
+    id="trip-distance-range"
+    type="range"
+    min="50"
+    max="2500"
+    step="5"
+    value="1025"
+    aria-label="Дистанція поїздки"
+    class="range-slider"
+    />
+    </div>
+    </section>
+    <!-- 2. Швидкість та трафік -->
+    <section class="card stack-3">
+    <h2 class="section-title">2. Швидкість та трафік</h2>
+    <div class="inset-box stack-1-5">
+    <div class="flex-between text-xs">
+    <span id="trip-speed-a-label" class="font-semibold text-orange">Крейсерська швидкість</span>
+    <span class="mono font-bold text-sm">
+    <span id="trip-speed-a-disp">90</span>
+    <span class="text-xs font-medium text-muted">км/год</span>
+    </span>
+    </div>
+    <input
+    id="trip-speed-a"
+    type="range"
+    min="60"
+    max="170"
+    step="5"
+    value="90"
+    aria-label="Крейсерська швидкість А"
+    class="range-slider"
+    />
+    <div class="flex-between mono text-11 text-muted">
+    <span>60</span><span>90 (Еко)</span><span>110</span><span>130</span><span>170</span>
+    </div>
+    </div>
+    <div id="trip-speed-b-box" class="inset-box-sky stack-1-5 hidden">
+    <div class="flex-between text-xs">
+    <span class="font-semibold text-sky">Авто Б: Крейсерська швидкість</span>
+    <span class="mono font-bold text-sm text-sky">
+    <span id="trip-speed-b-disp">130</span>
+    <span class="text-xs font-medium text-muted">км/год</span>
+    </span>
+    </div>
+    <input
+    id="trip-speed-b"
+    type="range"
+    min="60"
+    max="170"
+    step="5"
+    value="130"
+    aria-label="Крейсерська швидкість Б"
+    class="range-slider"
+    />
+    <div class="flex-between mono text-11 text-muted">
+    <span>60</span><span>90</span><span>110</span><span>130</span><span>170</span>
+    </div>
+    </div>
+    <div class="stack-1-5">
+    <label for="trip-road-condition" class="block text-xs font-medium text-muted">Дорожні умови</label>
+    <select id="trip-road-condition" class="select-field">
+    <option value="ideal">Автобан / Вільна траса (~0.92 середньої)</option>
+    <option value="ukraine" selected>Звичайна траса України (~0.80 середньої)</option>
+    <option value="heavy">Складний трафік / Ремонти (~0.68 середньої)</option>
+    </select>
+    </div>
+    <div class="grid-2">
+    <div class="stack-1-5">
+    <label for="trip-stops-count" class="block text-xs font-medium text-muted">Планові зупинки</label>
+    <select id="trip-stops-count" class="select-field">
+    <option value="0">0 зупинок</option>
+    <option value="1">1 зупинка</option>
+    <option value="2" selected>2 зупинки</option>
+    <option value="3">3 зупинки</option>
+    <option value="4">4 зупинки</option>
+    </select>
+    </div>
+    <div class="stack-1-5">
+    <label for="trip-stop-duration" class="block text-xs font-medium text-muted">Тривалість зупинки</label>
+    <select id="trip-stop-duration" class="select-field">
+    <option value="10">10 хв</option>
+    <option value="15">15 хв (кава)</option>
+    <option value="20" selected>20 хв (стандарт)</option>
+    <option value="30">30 хв (обід)</option>
+    <option value="45">45 хв</option>
+    </select>
+    </div>
+    </div>
+    </section>
+    <!-- 3. Навантаження, клімат та пальне -->
+    <section class="card stack-3">
+    <h2 class="section-title">3. Навантаження, клімат та пальне</h2>
+    <div class="stack-1-5">
+    <div class="flex-between text-xs">
+    <span class="text-muted">Людей в авто (по 75 кг)</span>
+    <span id="trip-passengers-disp" class="mono font-semibold text-orange">1 особа (75 кг)</span>
+    </div>
+    <div id="trip-passengers-btns" class="grid-5"></div>
+    </div>
+    <div class="stack-1-5">
+    <div class="flex-between text-xs">
+    <span class="text-muted">Багаж (об'єм 506 л)</span>
+    <span id="trip-cargo-disp" class="mono font-semibold">20 кг</span>
+    </div>
+    <input
+    id="trip-cargo"
+    type="range"
+    min="0"
+    max="200"
+    step="10"
+    value="20"
+    aria-label="Маса багажу"
+    class="range-slider"
+    />
+    </div>
+    <label class="check-row-center">
+    <div>
+    <div class="text-xs font-semibold">Кондиціонер (A/C)</div>
+    <div id="trip-ac-sub" class="text-11 text-muted">Вимкнено (без навантаження)</div>
+    </div>
+    <input id="trip-ac" type="checkbox" class="check-input" />
+    </label>
+    <div class="stack-1-5">
+    <span class="block text-xs text-muted">Манера їзди та обгони</span>
+    <div id="trip-style-btns" class="grid-3"></div>
+    </div>
+    <div class="grid-2" style="padding-top: 0.25rem">
+    <div class="stack-1-5">
+    <label for="trip-fuel-type" class="block text-xs font-medium text-muted">Тип пального</label>
+    <select id="trip-fuel-type" class="select-field">
+    <option value="a95" selected>Бензин А-95 (50 л)</option>
+    <option value="a95p">Бензин А-95+ (50 л)</option>
+    <option value="lpg">Газ ГБО (+16%, 42 л)</option>
+    </select>
+    </div>
+    <div class="stack-1-5">
+    <label id="trip-fuel-price-label" for="trip-fuel-price" class="block text-xs font-medium text-muted">
+    Ціна за літр
+    </label>
+    <div class="num-pill" style="width: 100%; justify-content: space-between">
+    <input
+    id="trip-fuel-price"
+    type="number"
+    step="0.5"
+    min="20"
+    max="120"
+    value="75"
+    class="num-input-full"
+    />
+    <span class="text-xs text-muted">грн</span>
+    </div>
+    </div>
+    </div>
+    <input
+    id="trip-fuel-price-range"
+    type="range"
+    min="20"
+    max="120"
+    step="0.5"
+    value="75"
+    aria-label="Ціна пального"
+    class="range-slider"
+    />
+    <div id="trip-warmup-box" class="grid-2 inset-box-sky hidden">
+    <div class="stack-1-5">
+    <label for="trip-warmup-cons" class="block text-11 font-medium text-muted">Прогрів А-95 (л/100)</label>
+    <div class="num-pill" style="width: 100%; background: var(--bg-surface)">
+    <input
+    id="trip-warmup-cons"
+    type="number"
+    step="0.1"
+    min="0"
+    max="5"
+    value="0.6"
+    class="num-input-full"
+    />
+    <span class="text-xs text-muted">л</span>
+    </div>
+    </div>
+    <div class="stack-1-5">
+    <label for="trip-warmup-price" class="block text-11 font-medium text-muted">Ціна А-95 (прогрів)</label>
+    <div class="num-pill" style="width: 100%; background: var(--bg-surface)">
+    <input
+    id="trip-warmup-price"
+    type="number"
+    step="0.5"
+    min="20"
+    max="150"
+    value="75"
+    class="num-input-full"
+    />
+    <span class="text-xs text-muted">грн</span>
+    </div>
+    </div>
+    </div>
+    </section>
+    </div>
+    <!-- Right column -->
+    <div class="stack-4">
+    <!-- Single mode view -->
+    <div id="trip-single-results" class="stack-4">
+    <div class="kpi-grid-4">
+    <div class="kpi-card">
+    <div class="kpi-label">Реальний час</div>
+    <div id="trip-kpi-time" class="kpi-value"></div>
+    <div id="trip-kpi-time-sub" class="kpi-sub"></div>
+    </div>
+    <div class="kpi-card">
+    <div class="kpi-label">Витрата пального</div>
+    <div id="trip-kpi-cons" class="kpi-value text-emerald"></div>
+    <div id="trip-kpi-cons-sub" class="kpi-sub"></div>
+    </div>
+    <div class="kpi-card">
+    <div class="kpi-label">Бюджет пального</div>
+    <div id="trip-kpi-cost" class="kpi-value text-amber"></div>
+    <div id="trip-kpi-cost-sub" class="kpi-sub"></div>
+    </div>
+    <div class="kpi-card">
+    <div class="kpi-label">Оберти (5-та пер.)</div>
+    <div id="trip-kpi-rpm" class="kpi-value text-sky"></div>
+    <div id="trip-kpi-rpm-sub" class="kpi-sub"></div>
+    </div>
+    </div>
+    <section class="card stack-4">
+    <div class="flex-wrap-between">
+    <h3 class="section-title">Телеметрія Citroën C-Élysée 1.6 VTi</h3>
+    <span id="trip-total-mass" class="text-xs mono text-muted"></span>
+    </div>
+    <div class="stack-1-5">
+    <div class="flex-between text-xs">
+    <span class="text-muted">Навантаження на двигун EC5 (115 к.с.)</span>
+    <span id="trip-rpm-zone" class="font-semibold"></span>
+    </div>
+    <div class="progress-track">
+    <div id="trip-rpm-bar" class="progress-fill" style="width: 30%"></div>
+    </div>
+    <div class="flex-between mono text-11 text-muted">
+    <span>1500</span><span>2500 (Економ)</span><span>3500 (Крейсер)</span><span>4500+ (Шумно)</span>
+    </div>
+    </div>
+    <div class="grid-3-sm">
+    <div class="inset-box">
+    <div class="text-xs text-muted">Реальна середня швидкість</div>
+    <div id="trip-tel-speed" class="mono font-bold text-sm" style="margin-top: 0.25rem"></div>
+    </div>
+    <div class="inset-box">
+    <div id="trip-tel-range-label" class="text-xs text-muted"></div>
+    <div id="trip-tel-range" class="mono font-bold text-sm text-sky" style="margin-top: 0.25rem"></div>
+    </div>
+    <div class="inset-box">
+    <div class="text-xs text-muted">Дозаправок в дорозі</div>
+    <div id="trip-tel-refuels" class="mono font-bold text-sm" style="margin-top: 0.25rem"></div>
+    </div>
+    <div class="inset-box">
+    <div class="text-xs text-muted">Час суто в русі</div>
+    <div id="trip-tel-drive" class="mono font-bold text-sm" style="margin-top: 0.25rem"></div>
+    </div>
+    <div class="inset-box">
+    <div class="text-xs text-muted">Зупинки та АЗС</div>
+    <div id="trip-tel-stops" class="mono font-bold text-sm" style="margin-top: 0.25rem"></div>
+    </div>
+    <div class="inset-box">
+    <div class="text-xs text-muted">Вплив A/C та маси</div>
+    <div id="trip-tel-penalty" class="mono font-bold text-sm text-amber" style="margin-top: 0.25rem"></div>
+    </div>
+    </div>
+    <p id="trip-tank-note" class="caption"></p>
+    </section>
+    </div>
+    <!-- Compare mode view -->
+    <div id="trip-compare-results" class="stack-4 hidden">
+    <section class="card stack-3">
+    <h3 class="section-title text-sky">Підсумок порівняння: Авто Б відносно Авто А</h3>
+    <div class="grid-3-sm">
+    <div class="inset-box">
+    <div class="text-xs text-muted">Різниця у часі</div>
+    <div id="cmp-time-diff" class="mono text-lg font-bold" style="margin-top: 0.25rem"></div>
+    <div id="cmp-time-sub" class="text-xs text-muted"></div>
+    </div>
+    <div class="inset-box">
+    <div class="text-xs text-muted">Різниця у пальному</div>
+    <div id="cmp-fuel-diff" class="mono text-lg font-bold text-amber" style="margin-top: 0.25rem"></div>
+    <div id="cmp-cost-sub" class="text-xs text-muted"></div>
+    </div>
+    <div class="inset-box">
+    <div class="text-xs text-muted">Ціна 1 зекономленої год</div>
+    <div id="cmp-hour-price" class="mono text-lg font-bold" style="margin-top: 0.25rem"></div>
+    <div class="text-xs text-muted">Вартість виграного часу</div>
+    </div>
+    </div>
+    </section>
+    <section class="card-flush">
+    <div class="table-scroll-x">
+    <table class="data-table">
+    <thead>
+    <tr>
+    <th class="text-left">Показник</th>
+    <th id="cmp-th-a" class="text-right text-orange"></th>
+    <th id="cmp-th-b" class="text-right text-sky"></th>
+    </tr>
+    </thead>
+    <tbody id="cmp-table-body"></tbody>
+    </table>
+    </div>
+    </section>
+    </div>
+    <!-- Efficiency SVG Chart -->
+    <section class="card stack-3">
+    <div class="flex-wrap-between">
+    <div>
+    <h3 class="section-title">Крива ефективності Citroën C-Élysée 1.6</h3>
+    <p class="caption">Залежність витрати пального та реального часу від крейсерської швидкості</p>
+    </div>
+    <div class="flex-wrap-gap text-xs text-muted" style="gap: 1rem">
+    <span class="inline-flex-gap">
+    <span class="legend-dot" style="background: #10b981"></span>Витрата (л/100)
+    </span>
+    <span class="inline-flex-gap">
+    <span class="legend-dot" style="background: #0ea5e9"></span>Час (год)
+    </span>
+    </div>
+    </div>
+    <div class="chart-wrap">
+    <svg id="trip-chart-svg" viewBox="0 0 700 240" class="chart-svg"></svg>
+    <div id="trip-chart-hover" class="chart-hover-bar hidden"></div>
+    </div>
+    <div class="flex-wrap-between text-xs text-muted">
+    <span>* Крива враховує поточну масу авто та стан кондиціонера (A/C).</span>
+    <span class="mono text-sky">Оптимум: 80–95 км/год</span>
+    </div>
+    </section>
+    <!-- Route Summary -->
+    <section class="card stack-3">
+    <div class="flex-wrap-between">
+    <h3 class="section-title">Підсумкові дані про маршрут</h3>
+    <span id="trip-summary-meta" class="text-xs mono text-muted"></span>
+    </div>
+    <div id="trip-summary-body"></div>
+    </section>
+    </div>
+    </div>
+   </div>
+   <!-- ==================== TAB 2: TCO CALCULATOR ==================== -->
+   <div id="panel-tco" class="stack-4 hidden">
+    <div class="top-bar">
+    <p class="caption">Розрахунок сукупної вартості володіння авто (пальне, сервіс, страхування та амортизація)</p>
+    <div id="tco-presets" class="flex-wrap-gap"></div>
+    </div>
+    <div class="kpi-grid-4">
+    <div class="kpi-card">
+    <div class="kpi-label">Чиста вартість володіння</div>
+    <div id="tco-kpi-net" class="kpi-value text-orange"></div>
+    <div id="tco-kpi-net-sub" class="kpi-sub"></div>
+    </div>
+    <div class="kpi-card">
+    <div class="kpi-label">Вартість 1 км пробігу</div>
+    <div id="tco-kpi-km" class="kpi-value"></div>
+    <div id="tco-kpi-km-sub" class="kpi-sub"></div>
+    </div>
+    <div class="kpi-card">
+    <div class="kpi-label">Середній платіж на місяць</div>
+    <div id="tco-kpi-month" class="kpi-value text-sky"></div>
+    <div class="kpi-sub">Усі витрати + амортизація</div>
+    </div>
+    <div class="kpi-card">
+    <div class="kpi-label">Оціночна вартість наприкінці</div>
+    <div id="tco-kpi-res" class="kpi-value text-emerald"></div>
+    <div id="tco-kpi-res-sub" class="kpi-sub"></div>
+    </div>
+    </div>
+    <div class="calc-grid">
+    <section class="card stack-3">
+    <h2 class="section-title">Параметри авто та експлуатації</h2>
+    <div class="stack-1-5">
+    <div class="field-row">
+    <label for="tco-purchase-price" class="field-label">Ціна авто при купівлі</label>
+    <div class="num-pill">
+    <input id="tco-purchase-price" type="number" min="0" max="20000000" step="10000" value="653000" class="num-input" />
+    <span class="text-xs text-muted">грн</span>
+    </div>
+    </div>
+    <input id="tco-purchase-price-range" type="range" min="100000" max="4000000" step="10000" value="653000" aria-label="Ціна авто при купівлі" class="range-slider" />
+    </div>
+    <div class="stack-1-5">
+    <div class="field-row">
+    <label for="tco-years" class="field-label">Період володіння</label>
+    <div class="num-pill">
+    <input id="tco-years" type="number" min="1" max="20" step="1" value="8" class="num-input" />
+    <span class="text-xs text-muted">років</span>
+    </div>
+    </div>
+    <input id="tco-years-range" type="range" min="1" max="15" step="1" value="8" aria-label="Період володіння" class="range-slider" />
+    </div>
+    <div class="stack-1-5">
+    <div class="field-row">
+    <label for="tco-annual-km" class="field-label">Пробіг за рік</label>
+    <div class="num-pill">
+    <input id="tco-annual-km" type="number" min="0" max="200000" step="500" value="15000" class="num-input" />
+    <span class="text-xs text-muted">км</span>
+    </div>
+    </div>
+    <input id="tco-annual-km-range" type="range" min="1000" max="60000" step="500" value="15000" aria-label="Пробіг за рік" class="range-slider" />
+    </div>
+    <div class="stack-1-5">
+    <div class="flex-between text-xs">
+    <span class="font-medium text-secondary">Частка міста (решта — траса)</span>
+    <span id="tco-city-share-disp" class="mono font-semibold text-orange">50% / 50%</span>
+    </div>
+    <input id="tco-city-share" type="range" min="0" max="100" step="5" value="50" aria-label="Частка міста" class="range-slider" />
+    </div>
+    <div class="grid-2">
+    <div class="inset-box stack-1-5">
+    <label for="tco-city-fuel" class="block text-11 text-muted">Витрата в місті (л/100)</label>
+    <input id="tco-city-fuel" type="number" min="0" max="40" step="0.1" value="8.8" class="num-input-lg" />
+    <input id="tco-city-fuel-range" type="range" min="2" max="20" step="0.1" value="8.8" aria-label="Витрата в місті" class="range-slider" />
+    </div>
+    <div class="inset-box stack-1-5">
+    <label for="tco-highway-fuel" class="block text-11 text-muted">Витрата на трасі (л/100)</label>
+    <input id="tco-highway-fuel" type="number" min="0" max="40" step="0.1" value="5.5" class="num-input-lg" />
+    <input id="tco-highway-fuel-range" type="range" min="2" max="18" step="0.1" value="5.5" aria-label="Витрата на трасі" class="range-slider" />
+    </div>
+    </div>
+    <div class="stack-1-5">
+    <div class="field-row">
+    <label for="tco-fuel-price" class="field-label">Ціна пального</label>
+    <div class="num-pill">
+    <input id="tco-fuel-price" type="number" min="0" max="300" step="0.5" value="75" class="num-input" />
+    <span class="text-xs text-muted">грн/л</span>
+    </div>
+    </div>
+    <input id="tco-fuel-price-range" type="range" min="20" max="120" step="0.5" value="75" aria-label="Ціна пального" class="range-slider" />
+    </div>
+    <div class="stack-1-5">
+    <div class="field-row">
+    <label for="tco-annual-service" class="field-label">ТО та ремонт за рік</label>
+    <div class="num-pill">
+    <input id="tco-annual-service" type="number" min="0" max="1000000" step="1000" value="6000" class="num-input" />
+    <span class="text-xs text-muted">грн</span>
+    </div>
+    </div>
+    <input id="tco-annual-service-range" type="range" min="0" max="150000" step="1000" value="6000" aria-label="ТО та ремонт за рік" class="range-slider" />
+    </div>
+    <div class="stack-1-5">
+    <div class="field-row">
+    <label for="tco-annual-insurance" class="field-label">Страхування та збори за рік</label>
+    <div class="num-pill">
+    <input id="tco-annual-insurance" type="number" min="0" max="500000" step="500" value="4500" class="num-input" />
+    <span class="text-xs text-muted">грн</span>
+    </div>
+    </div>
+    <input id="tco-annual-insurance-range" type="range" min="0" max="100000" step="500" value="4500" aria-label="Страхування та збори за рік" class="range-slider" />
+    </div>
+    <div class="stack-1-5">
+    <div class="field-row">
+    <label for="tco-depreciation" class="field-label">Річна амортизація</label>
+    <div class="num-pill">
+    <input id="tco-depreciation" type="number" min="0" max="60" step="1" value="11" class="num-input" />
+    <span class="text-xs text-muted">%</span>
+    </div>
+    </div>
+    <input id="tco-depreciation-range" type="range" min="0" max="35" step="1" value="11" aria-label="Річна амортизація" class="range-slider" />
+    </div>
+    <label class="check-row text-xs text-secondary">
+    <input id="tco-aging" type="checkbox" checked class="check-input" style="margin-top: 2px" />
+    <span>Враховувати зростання сервісних витрат після 3-го року (+12%/рік)</span>
+    </label>
+    <div id="tco-warnings" class="warning-box hidden"></div>
+    </section>
+    <div class="stack-4">
+    <section class="card stack-3">
+    <div class="flex-wrap-between">
+    <h2 class="section-title">Накопичені витрати по роках (грн)</h2>
+    <div class="flex-wrap-gap text-xs text-muted" style="gap: 0.875rem">
+    <span class="inline-flex-gap"><span class="legend-dot" style="background: #0d9488"></span>Пальне</span>
+    <span class="inline-flex-gap"><span class="legend-dot" style="background: #2563eb"></span>ТО та ремонт</span>
+    <span class="inline-flex-gap"><span class="legend-dot" style="background: #d97706"></span>Страхування</span>
+    <span class="inline-flex-gap"><span class="legend-dot" style="background: #64748b"></span>Амортизація</span>
+    </div>
+    </div>
+    <div class="chart-wrap">
+    <svg id="tco-chart-svg" viewBox="0 0 760 290" class="chart-svg chart-svg-tall"></svg>
+    <div id="tco-chart-hover" class="chart-hover-bar hidden"></div>
+    </div>
+    </section>
+    <section class="card-flush">
+    <div class="card-header">
+    <h2 class="section-title">Деталізація по роках</h2>
+    </div>
+    <div class="table-scroll">
+    <table class="data-table">
+    <thead>
+    <tr>
+    <th class="text-left">Рік</th>
+    <th class="text-right">Пробіг</th>
+    <th class="text-right">Пальне</th>
+    <th class="text-right">ТО й ремонт</th>
+    <th class="text-right">Страхування</th>
+    <th class="text-right">Амортизація</th>
+    <th class="text-right">За рік</th>
+    <th class="text-right">Накопичено TCO</th>
+    </tr>
+    </thead>
+    <tbody id="tco-table-body"></tbody>
+    </table>
+    </div>
+    </section>
+    </div>
+    </div>
+   </div>
+   <!-- ==================== TAB 3: GBO CALCULATOR ==================== -->
+   <div id="panel-gbo" class="stack-4 hidden">
+    <div class="top-bar">
+    <p class="caption">Citroën C-Élysée 1.6 VTi (EC5) · Розподілене впорскування (MPI) · Гідрокомпенсатори</p>
+    <div class="flex-wrap-gap">
+    <button type="button" class="preset-btn" data-gbo-preset="upg">Поточні UPG (79.9 / 59.9)</button>
+    <button type="button" class="preset-btn" data-gbo-preset="old">Вигідні (90.0 / 47.0)</button>
+    <button type="button" class="preset-btn" data-gbo-preset="breakeven">Поріг ~75%</button>
+    </div>
+    </div>
+    <div class="calc-grid">
+    <!-- Left column -->
+    <div class="stack-4">
+    <section class="card stack-3">
+    <div class="flex-between">
+    <h2 class="section-title">1. Ціни пального та вартість ГБО</h2>
+    <button type="button" id="gbo-reset" class="link-btn">Скинути</button>
+    </div>
+    <div class="stack-1-5">
+    <div class="field-row">
+    <label for="gbo-petrol-price" class="field-label">Ціна бензину А-95</label>
+    <div class="num-pill">
+    <input id="gbo-petrol-price" type="number" min="20" max="200" step="0.1" value="75" class="num-input" />
+    <span class="text-xs text-muted">грн/л</span>
+    </div>
+    </div>
+    <input id="gbo-petrol-price-range" type="range" min="40" max="130" step="0.1" value="75" aria-label="Ціна бензину А-95" class="range-slider" />
+    </div>
+    <div class="stack-1-5">
+    <div class="field-row">
+    <label for="gbo-gas-price" class="field-label">Ціна автогазу LPG</label>
+    <div class="num-pill">
+    <input id="gbo-gas-price" type="number" min="15" max="150" step="0.1" value="59.9" class="num-input" />
+    <span class="text-xs text-muted">грн/л</span>
+    </div>
+    </div>
+    <input id="gbo-gas-price-range" type="range" min="20" max="100" step="0.1" value="59.9" aria-label="Ціна автогазу LPG" class="range-slider" />
+    </div>
+    <div class="stack-1-5">
+    <div class="field-row">
+    <label for="gbo-cost" class="field-label">Встановлення ГБО 4-го пок.</label>
+    <div class="num-pill">
+    <input id="gbo-cost" type="number" min="10000" max="80000" step="500" value="35000" class="num-input" />
+    <span class="text-xs text-muted">грн</span>
+    </div>
+    </div>
+    <input id="gbo-cost-range" type="range" min="20000" max="60000" step="500" value="35000" aria-label="Встановлення ГБО 4-го пок." class="range-slider" />
+    </div>
+    </section>
+    <section class="card stack-3">
+    <h2 class="section-title">2. Експлуатація та параметри 1.6 EC5</h2>
+    <div class="stack-1-5">
+    <div class="field-row">
+    <label for="gbo-annual-mileage" class="field-label">Річний пробіг</label>
+    <div class="num-pill">
+    <input id="gbo-annual-mileage" type="number" min="2000" max="100000" step="500" value="15000" class="num-input" />
+    <span class="text-xs text-muted">км</span>
+    </div>
+    </div>
+    <input id="gbo-annual-mileage-range" type="range" min="5000" max="60000" step="1000" value="15000" aria-label="Річний пробіг" class="range-slider" />
+    </div>
+    <div class="stack-1-5">
+    <div class="flex-between text-xs">
+    <span class="text-muted">Цикл руху (Місто / Траса)</span>
+    <span id="gbo-city-share-disp" class="mono font-semibold text-sky">50% місто / 50% траса</span>
+    </div>
+    <input id="gbo-city-share" type="range" min="0" max="100" step="5" value="50" aria-label="Цикл руху" class="range-slider" />
+    <div class="flex-between text-11 text-muted">
+    <span>100% Місто (8.8 л)</span><span>50/50 (7.15 л)</span><span>100% Траса (5.5 л)</span>
+    </div>
+    </div>
+    <div class="grid-3-gap-2">
+    <div class="inset-box-sm">
+    <label for="gbo-base-cons" class="block text-11 text-muted">Бензин (л/100)</label>
+    <input id="gbo-base-cons" type="number" step="0.1" min="4" max="16" value="7.15" class="num-input-lg" style="margin-top: 0.25rem" />
+    </div>
+    <div class="inset-box-sm">
+    <label for="gbo-overcons" class="block text-11 text-muted">Перевитр. газу %</label>
+    <input id="gbo-overcons" type="number" step="1" min="5" max="35" value="18" class="num-input-lg text-amber" style="margin-top: 0.25rem" />
+    </div>
+    <div class="inset-box-sm">
+    <label for="gbo-warmup" class="block text-11 text-muted">Прогрів (л/100)</label>
+    <input id="gbo-warmup" type="number" step="0.1" min="0" max="2.5" value="0.6" class="num-input-lg" style="margin-top: 0.25rem" />
+    </div>
+    </div>
+    <div class="stack-1-5">
+    <div class="flex-between text-xs">
+    <span class="text-muted">Горизонт планування</span>
+    <span id="gbo-horizon-disp" class="mono font-semibold text-sky">6 років (90 000 км)</span>
+    </div>
+    <div id="gbo-horizon-btns" class="flex-wrap-gap"></div>
+    </div>
+    </section>
+    <section class="card stack-2">
+    <h2 class="section-title">3. Супутні витрати</h2>
+    <label class="check-row">
+    <input id="gbo-inc-reg" type="checkbox" checked class="check-input" style="margin-top: 2px" />
+    <div style="flex: 1" class="text-xs">
+    <div class="flex-between font-semibold">
+    <span>Реєстрація ГБО в СЦ МВС</span>
+    <span class="mono">+1 100 грн</span>
+    </div>
+    <div class="text-muted" style="margin-top: 2px">Сертифікація та заміна свідоцтва (разово)</div>
+    </div>
+    </label>
+    <label class="check-row">
+    <input id="gbo-inc-maint" type="checkbox" checked class="check-input" style="margin-top: 2px" />
+    <div style="flex: 1" class="text-xs">
+    <div class="flex-between font-semibold">
+    <span>Планове ТО ГБО (кожні 10 тис. км)</span>
+    <span class="mono">1 500 грн</span>
+    </div>
+    <div class="text-muted" style="margin-top: 2px">Заміна фільтрів та корекція карти</div>
+    </div>
+    </label>
+    <label class="check-row">
+    <input id="gbo-inc-spark" type="checkbox" checked class="check-input" style="margin-top: 2px" />
+    <div style="flex: 1" class="text-xs">
+    <div class="flex-between font-semibold">
+    <span>Прискорений знос свічок</span>
+    <span class="mono">+600 грн / 15 тис.</span>
+    </div>
+    <div class="text-muted" style="margin-top: 2px">Скорочений ресурс свічок на газовій суміші</div>
+    </div>
+    </label>
+    </section>
+    </div>
+    <!-- Right column -->
+    <div class="stack-4">
+    <div class="kpi-grid-4">
+    <div class="kpi-card">
+    <div class="kpi-label">Ціна Газ / Бензин</div>
+    <div id="gbo-kpi-ratio" class="kpi-value"></div>
+    <div id="gbo-kpi-ratio-sub" class="kpi-sub"></div>
+    </div>
+    <div class="kpi-card">
+    <div class="kpi-label">Вартість 100 км</div>
+    <div class="text-xs" style="margin-top: 0.25rem">
+    <div>Бензин: <strong id="gbo-kpi-p100" class="mono"></strong></div>
+    <div style="margin-top: 2px">Газ+прогрів: <strong id="gbo-kpi-g100" class="mono text-sky"></strong></div>
+    </div>
+    <div id="gbo-kpi-diff100" class="kpi-sub mono"></div>
+    </div>
+    <div class="kpi-card">
+    <div class="kpi-label">Чиста економія за рік</div>
+    <div id="gbo-kpi-annual" class="kpi-value"></div>
+    <div id="gbo-kpi-annual-sub" class="kpi-sub"></div>
+    </div>
+    <div class="kpi-card">
+    <div class="kpi-label">Точка окупності ГБО</div>
+    <div id="gbo-kpi-payback" class="kpi-value text-lg"></div>
+    <div class="kpi-sub">
+    <div id="gbo-kpi-payback-time"></div>
+    <div id="gbo-kpi-start" class="mono"></div>
+    </div>
+    </div>
+    </div>
+    <section id="gbo-verdict-banner" class="verdict-banner">
+    <div style="flex: 1; min-width: 240px" class="stack-1-5">
+    <div id="gbo-verdict-title" class="text-sm font-bold"></div>
+    <p id="gbo-verdict-desc" class="text-xs text-secondary" style="margin: 0"></p>
+    </div>
+    <div class="verdict-badge">
+    <div id="gbo-verdict-badge-label" class="text-11 text-muted"></div>
+    <div id="gbo-verdict-balance" class="mono text-lg font-bold"></div>
+    </div>
+    </section>
+    <section class="card stack-3">
+    <div class="flex-wrap-between">
+    <div>
+    <h3 class="section-title">Графік накопичених витрат (Бензин vs ГБО)</h3>
+    <p class="caption">Перетин ліній показує момент повної окупності обладнання</p>
+    </div>
+    <div class="flex-wrap-gap text-xs text-muted" style="gap: 1rem">
+    <span class="inline-flex-gap"><span class="legend-dot" style="background: #f59e0b"></span>Тільки Бензин</span>
+    <span class="inline-flex-gap"><span class="legend-dot" style="background: #0284c7"></span>ГБО + Газ + ТО</span>
+    </div>
+    </div>
+    <div class="chart-wrap">
+    <svg id="gbo-chart-svg" viewBox="0 0 720 250" class="chart-svg"></svg>
+    <div id="gbo-chart-hover" class="chart-hover-bar hidden"></div>
+    </div>
+    </section>
+    <section class="card-flush">
+    <div class="card-header">
+    <h3 class="section-title">Деталізація витрат по роках</h3>
+    <span id="gbo-table-meta" class="text-xs mono text-muted"></span>
+    </div>
+    <div class="table-scroll">
+    <table class="data-table">
+    <thead>
+    <tr>
+    <th class="text-left">Рік</th>
+    <th class="text-right">Пробіг</th>
+    <th class="text-right">Тільки Бензин</th>
+    <th class="text-right">ГБО (з устан. і ТО)</th>
+    <th class="text-right">Чистий баланс</th>
+    </tr>
+    </thead>
+    <tbody id="gbo-table-body"></tbody>
+    </table>
+    </div>
+    </section>
+    </div>
+    </div>
+   </div>
+  </main>
+  <script>
+(function () {
+'use strict';
+var CAR_SPECS = {
+ curbWeight: 1165,
+ tankCapacity: 50,
+ usableTank: 45,
+ lpgCapacity: 42,
+ usableLpg: 34,
+ rpmPerKmh5th: 29.5,
+ refuelTimeMin: 15,
+};
+function formatHours(dec) {
+ var totalMinutes = Math.round(dec * 60);
+ var h = Math.floor(totalMinutes / 60);
+ var m = totalMinutes % 60;
+ if (h === 0) return m + ' хв';
+ return h + 'г ' + (m < 10 ? '0' + m : m) + 'хв';
+}
+function formatMoney(num) {
+ return Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+}
+function formatInt(n) {
+ return Math.round(Number.isFinite(n) ? n : 0).toLocaleString('uk-UA');
+}
+function formatDec(n, d) {
+ var digits = typeof d === 'number' ? d : 1;
+ return (Number.isFinite(n) ? n : 0).toLocaleString('uk-UA', {
+  minimumFractionDigits: digits,
+  maximumFractionDigits: digits,
+ });
+}
+function getYearWord(n) {
+ var m10 = n % 10;
+ var m100 = n % 100;
+ if (m10 === 1 && m100 !== 11) return 'рік';
+ if (m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20)) return 'роки';
+ return 'років';
+}
+function clamp(v, min, max) {
+ return Math.min(max, Math.max(min, v));
+}
+function setSliderFill(el, value, tone) {
+ if (!el) return;
+ var min = parseFloat(el.min);
+ var max = parseFloat(el.max);
+ var c = clamp(value, min, max);
+ var pct = max > min ? ((c - min) / (max - min)) * 100 : 0;
+ var color = tone === 'sky' ? '#0284c7' : '#ea580c';
+ el.value = String(c);
+ el.style.setProperty('--thumb-color', color);
+ el.style.background =
+  'linear-gradient(to right, ' +
+  color +
+  ' 0%, ' +
+  color +
+  ' ' +
+  pct +
+  '%, var(--slider-track, #cbd5e1) ' +
+  pct +
+  '%, var(--slider-track, #cbd5e1) 100%)';
+}
+function bindNumberRangePair(numId, rangeId, min, max, tone, onUpdate) {
+ var numEl = document.getElementById(numId);
+ var rangeEl = document.getElementById(rangeId);
+ if (numEl) {
+  numEl.addEventListener('input', function () {
+var parsed = parseFloat(numEl.value);
+if (!Number.isNaN(parsed)) {
+ var clamped = clamp(parsed, min, max);
+ if (rangeEl) setSliderFill(rangeEl, clamped, tone);
+ onUpdate(clamped);
+}
+  });
+  numEl.addEventListener('blur', function () {
+var parsed = parseFloat(numEl.value);
+if (Number.isNaN(parsed)) {
+ numEl.value = String(min);
+ if (rangeEl) setSliderFill(rangeEl, min, tone);
+ onUpdate(min);
+} else {
+ var clamped = clamp(parsed, min, max);
+ numEl.value = String(clamped);
+}
+  });
+ }
+ if (rangeEl) {
+  rangeEl.addEventListener('input', function () {
+var parsed = parseFloat(rangeEl.value);
+if (!Number.isNaN(parsed)) {
+ if (numEl) numEl.value = String(parsed);
+ setSliderFill(rangeEl, parsed, tone);
+ onUpdate(parsed);
+}
+  });
+ }
+}
+function svgEl(tag, attrs) {
+ var el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+ if (attrs) {
+  for (var k in attrs) {
+if (Object.prototype.hasOwnProperty.call(attrs, k)) {
+ el.setAttribute(k, String(attrs[k]));
+}
+  }
+ }
+ return el;
+}
+var themeBtn = document.getElementById('theme-toggle');
+var moonIcon = document.getElementById('theme-icon-moon');
+var sunIcon = document.getElementById('theme-icon-sun');
+var themeLabel = document.getElementById('theme-label');
+function syncThemeUi() {
+ var isDark = document.documentElement.classList.contains('dark');
+ moonIcon.classList.toggle('hidden', isDark);
+ sunIcon.classList.toggle('hidden', !isDark);
+ themeLabel.textContent = isDark ? 'Світла' : 'Темна';
+ themeBtn.setAttribute('aria-label', isDark ? 'Увімкнути світлу тему' : 'Увімкнути темну тему');
+ themeBtn.title = isDark ? 'Світла тема' : 'Темна тема';
+}
+syncThemeUi();
+themeBtn.addEventListener('click', function () {
+ var isDark = document.documentElement.classList.toggle('dark');
+ try {
+  localStorage.setItem('theme', isDark ? 'dark' : 'light');
+ } catch (e) {}
+ syncThemeUi();
+});
+var fsBtn = document.getElementById('fullscreen-toggle');
+var fsEnterIcon = document.getElementById('fs-icon-enter');
+var fsExitIcon = document.getElementById('fs-icon-exit');
+var fsLabel = document.getElementById('fs-label');
+function getFsElement() {
+ return document.fullscreenElement || document.webkitFullscreenElement || null;
+}
+function syncFullscreenUi() {
+ var isFs = Boolean(getFsElement());
+ fsEnterIcon.classList.toggle('hidden', isFs);
+ fsExitIcon.classList.toggle('hidden', !isFs);
+ fsLabel.textContent = isFs ? 'Згорнути' : 'Екран';
+ fsBtn.setAttribute('aria-label', isFs ? 'Вийти з повного екрана' : 'Увімкнути повний екран');
+ fsBtn.title = isFs ? 'Вийти з повного екрана' : 'На весь екран';
+}
+syncFullscreenUi();
+document.addEventListener('fullscreenchange', syncFullscreenUi);
+document.addEventListener('webkitfullscreenchange', syncFullscreenUi);
+fsBtn.addEventListener('click', function () {
+ try {
+  if (!getFsElement()) {
+var el = document.documentElement;
+if (el.requestFullscreen) {
+ var p = el.requestFullscreen();
+ if (p && typeof p.catch === 'function') p.catch(function () {});
+} else if (el.webkitRequestFullscreen) {
+ el.webkitRequestFullscreen();
+}
+  } else {
+if (document.exitFullscreen) {
+ var p2 = document.exitFullscreen();
+ if (p2 && typeof p2.catch === 'function') p2.catch(function () {});
+} else if (document.webkitExitFullscreen) {
+ document.webkitExitFullscreen();
+}
+  }
+ } catch (e) {}
+});
+var tabButtons = document.querySelectorAll('.tab-btn');
+var tabPanels = {
+ trip: document.getElementById('panel-trip'),
+ tco: document.getElementById('panel-tco'),
+ gbo: document.getElementById('panel-gbo'),
+};
+tabButtons.forEach(function (btn) {
+ btn.addEventListener('click', function () {
+  var target = btn.getAttribute('data-tab');
+  tabButtons.forEach(function (b) {
+var active = b.getAttribute('data-tab') === target;
+b.classList.toggle('active', active);
+b.setAttribute('aria-selected', active ? 'true' : 'false');
+  });
+  for (var key in tabPanels) {
+if (Object.prototype.hasOwnProperty.call(tabPanels, key)) {
+ tabPanels[key].classList.toggle('hidden', key !== target);
+}
+  }
+ });
+});
+var ROUTE_PRESETS = [
+ { km: 145, name: 'Харків — Полтава', short: 'Харків–Полтава' },
+ { km: 480, name: 'Харків — Київ', short: 'Харків–Київ' },
+ { km: 1025, name: 'Харків — Львів', short: 'Харків–Львів' },
+ { km: 730, name: 'Харків — Одеса', short: 'Харків–Одеса' },
+];
+var FUEL_LABELS = {
+ a95: 'Бензин А-95 на весь маршрут',
+ a95p: 'Бензин А-95+ на весь маршрут',
+ lpg: 'Газ (ГБО) + бензин А-95 на прогрів',
+};
+var DRIVING_STYLES = [
+ { key: 'eco', label: 'Плавний' },
+ { key: 'normal', label: 'Звичайний' },
+ { key: 'sport', label: 'Агресивний' },
+];
+var tripState = {
+ mode: 'single',
+ distance: 1025,
+ routeName: 'Харків — Львів',
+ speedA: 90,
+ speedB: 130,
+ roadCondition: 'ukraine',
+ stopsCount: 2,
+ stopDuration: 20,
+ passengers: 1,
+ cargoWeight: 20,
+ acOn: false,
+ drivingStyle: 'normal',
+ fuelType: 'a95',
+ fuelPrice: 75.0,
+ warmupCons: 0.6,
+ warmupPetrolPrice: 75.0,
+ hoveredSpeed: null,
+};
+function calculateTrip(cruiseSpeed, params) {
+ var passengersWeight = params.passengers * 75;
+ var lpgEquipmentWeight = params.fuelType === 'lpg' ? 35 : 0;
+ var totalMass = CAR_SPECS.curbWeight + passengersWeight + params.cargoWeight + lpgEquipmentWeight;
+ var extraMass = totalMass - (CAR_SPECS.curbWeight + 75);
+ var rpm = Math.round(cruiseSpeed * CAR_SPECS.rpmPerKmh5th);
+ var baseConsumption;
+ if (cruiseSpeed <= 90) {
+  baseConsumption = 5.3;
+ } else if (cruiseSpeed <= 100) {
+  baseConsumption = 5.3 + (cruiseSpeed - 90) * 0.03;
+ } else {
+  baseConsumption = 5.6 + (cruiseSpeed - 100) * 0.03 + 0.00038 * Math.pow(cruiseSpeed - 100, 2);
+ }
+ var massPenalty = (extraMass / 100) * 0.22;
+ var acPenalty = params.acOn ? 0.52 + (90 / cruiseSpeed) * 0.14 : 0;
+ var styleMultiplier = 1.0;
+ if (params.drivingStyle === 'eco') styleMultiplier = 0.94;
+ if (params.drivingStyle === 'sport') styleMultiplier = 1.13;
+ var trafficSpeedFactor = 0.80;
+ var trafficFuelFactor = 1.038;
+ if (params.roadCondition === 'ideal') {
+  trafficSpeedFactor = cruiseSpeed <= 110 ? 0.94 : Math.max(0.89, 0.94 - (cruiseSpeed - 110) * 0.0008);
+  trafficFuelFactor = 1.0;
+ } else if (params.roadCondition === 'ukraine') {
+  trafficSpeedFactor = cruiseSpeed <= 90 ? 0.83 : Math.max(0.73, 0.83 - (cruiseSpeed - 90) * 0.0018);
+  trafficFuelFactor = 1.038;
+ } else if (params.roadCondition === 'heavy') {
+  trafficSpeedFactor = cruiseSpeed <= 90 ? 0.71 : Math.max(0.61, 0.71 - (cruiseSpeed - 90) * 0.0022);
+  trafficFuelFactor = 1.13;
+ }
+ var consumption = (baseConsumption * trafficFuelFactor + massPenalty + acPenalty) * styleMultiplier;
+ var usableFuelVolume = CAR_SPECS.usableTank;
+ if (params.fuelType === 'a95p') {
+  consumption = Math.max(5.3, consumption * 0.98);
+ } else if (params.fuelType === 'lpg') {
+  consumption *= 1.16;
+  usableFuelVolume = CAR_SPECS.usableLpg;
+ }
+ consumption = Math.max(5.3, consumption);
+ var totalLiters = (params.distance / 100) * consumption;
+ var warmupLiters = params.fuelType === 'lpg' ? (params.distance / 100) * params.warmupCons : 0;
+ var totalCost = totalLiters * params.fuelPrice + warmupLiters * params.warmupPetrolPrice;
+ var costPerPerson = totalCost / params.passengers;
+ var rangeOnTank = Math.round((usableFuelVolume / consumption) * 100);
+ var refuelsNeeded = Math.max(0, Math.floor((totalLiters - 0.1) / usableFuelVolume));
+ var pureHours = params.distance / cruiseSpeed;
+ var effectiveAvgSpeed = cruiseSpeed * trafficSpeedFactor;
+ var driveHoursWithTraffic = params.distance / effectiveAvgSpeed;
+ var plannedStopsMinutes = params.stopsCount * params.stopDuration;
+ var refuelStopsMinutes = refuelsNeeded * CAR_SPECS.refuelTimeMin;
+ var totalRealHours = driveHoursWithTraffic + (plannedStopsMinutes + refuelStopsMinutes) / 60;
+ return {
+  cruiseSpeed: cruiseSpeed,
+  totalMass: totalMass,
+  rpm: rpm,
+  consumption: consumption,
+  loadPenalty: massPenalty + acPenalty,
+  totalLiters: totalLiters,
+  warmupLiters: warmupLiters,
+  totalCost: totalCost,
+  costPerPerson: costPerPerson,
+  rangeOnTank: rangeOnTank,
+  refuelsNeeded: refuelsNeeded,
+  pureHours: pureHours,
+  effectiveAvgSpeed: effectiveAvgSpeed,
+  driveHoursWithTraffic: driveHoursWithTraffic,
+  totalStopsMinutes: plannedStopsMinutes + refuelStopsMinutes,
+  totalRealHours: totalRealHours,
+ };
+}
+function buildTripPresetButtons() {
+ var routeContainer = document.getElementById('trip-route-presets');
+ routeContainer.innerHTML = '';
+ ROUTE_PRESETS.forEach(function (r) {
+  var active = tripState.distance === r.km && tripState.routeName === r.name;
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'choice-btn' + (active ? ' active-orange' : '');
+  btn.innerHTML =
+'<div class="truncate">' +
+r.short +
+'</div><div class="mono text-11" style="' +
+(active ? 'color:#ffedd5' : 'color:var(--text-muted)') +
+'">' +
+r.km +
+' км</div>';
+  btn.addEventListener('click', function () {
+tripState.distance = r.km;
+tripState.routeName = r.name;
+document.getElementById('trip-distance').value = String(r.km);
+setSliderFill(document.getElementById('trip-distance-range'), r.km, 'accent');
+renderTrip();
+  });
+  routeContainer.appendChild(btn);
+ });
+ var passContainer = document.getElementById('trip-passengers-btns');
+ passContainer.innerHTML = '';
+ [1, 2, 3, 4, 5].forEach(function (cnt) {
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'choice-btn' + (tripState.passengers === cnt ? ' active-orange' : '');
+  btn.textContent = cnt + ' ос.';
+  btn.addEventListener('click', function () {
+tripState.passengers = cnt;
+renderTrip();
+  });
+  passContainer.appendChild(btn);
+ });
+ var styleContainer = document.getElementById('trip-style-btns');
+ styleContainer.innerHTML = '';
+ DRIVING_STYLES.forEach(function (st) {
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'choice-btn' + (tripState.drivingStyle === st.key ? ' active-orange' : '');
+  btn.textContent = st.label;
+  btn.addEventListener('click', function () {
+tripState.drivingStyle = st.key;
+renderTrip();
+  });
+  styleContainer.appendChild(btn);
+ });
+}
+function renderTripHoverBar(chartPoints) {
+ var bar = document.getElementById('trip-chart-hover');
+ if (tripState.hoveredSpeed === null) {
+  bar.classList.add('hidden');
+  return;
+ }
+ var pt = chartPoints.find(function (p) {
+  return p.cruiseSpeed === tripState.hoveredSpeed;
+ });
+ if (!pt) {
+  bar.classList.add('hidden');
+  return;
+ }
+ bar.classList.remove('hidden');
+ bar.innerHTML =
+  '<span>' +
+  pt.cruiseSpeed +
+  ' км/год (' +
+  pt.rpm +
+  ' об/хв)</span>' +
+  '<span class="text-emerald">Витрата: ' +
+  pt.consumption.toFixed(1) +
+  ' л/100 (' +
+  pt.totalLiters.toFixed(1) +
+  ' л)</span>' +
+  '<span class="text-sky">Час: ' +
+  formatHours(pt.totalRealHours) +
+  '</span>';
+}
+function renderTrip() {
+ var isLpg = tripState.fuelType === 'lpg';
+ var isCompare = tripState.mode === 'compare';
+ document.getElementById('trip-subtitle').textContent =
+  'Симулятор витрат часу, пального та обертів двигуна · ' +
+  (isLpg ? 'Балон ГБО 42 л' : 'Бак 50 л') +
+  ' · 115 к.с. (EC5)';
+ document.getElementById('trip-route-name').textContent = tripState.routeName;
+ document.getElementById('trip-mode-single').className = 'seg-btn' + (!isCompare ? ' active-orange' : '');
+ document.getElementById('trip-mode-compare').className = 'seg-btn' + (isCompare ? ' active-sky' : '');
+ document.getElementById('trip-speed-a-label').textContent = isCompare
+  ? 'Авто А: Крейсерська швидкість'
+  : 'Крейсерська швидкість';
+ document.getElementById('trip-speed-a-disp').textContent = String(tripState.speedA);
+ document.getElementById('trip-speed-b-disp').textContent = String(tripState.speedB);
+ document.getElementById('trip-speed-b-box').classList.toggle('hidden', !isCompare);
+ document.getElementById('trip-passengers-disp').textContent =
+  tripState.passengers === 1
+? '1 особа (75 кг)'
+: tripState.passengers + ' особи (' + tripState.passengers * 75 + ' кг)';
+ document.getElementById('trip-cargo-disp').textContent = tripState.cargoWeight + ' кг';
+ var acSub = document.getElementById('trip-ac-sub');
+ acSub.textContent = tripState.acOn ? 'Увімкнено (+0.55–0.75 л/100 км)' : 'Вимкнено (без навантаження)';
+ acSub.className = 'text-11 ' + (tripState.acOn ? 'text-sky' : 'text-muted');
+ document.getElementById('trip-fuel-price-label').textContent = isLpg ? 'Ціна газу' : 'Ціна за літр';
+ document.getElementById('trip-warmup-box').classList.toggle('hidden', !isLpg);
+ buildTripPresetButtons();
+ var resA = calculateTrip(tripState.speedA, tripState);
+ var resB = calculateTrip(tripState.speedB, tripState);
+ document.getElementById('trip-single-results').classList.toggle('hidden', isCompare);
+ document.getElementById('trip-compare-results').classList.toggle('hidden', !isCompare);
+ if (!isCompare) {
+  var rpmComfort =
+resA.rpm <= 2750
+ ? { text: 'Тихо та економічно', zone: 'Економічна зона', cls: 'text-emerald' }
+ : resA.rpm <= 3400
+ ? { text: 'Помірний шум двигуна', zone: 'Крейсерський режим', cls: 'text-sky' }
+ : { text: 'Високі оберти, шумно', zone: 'Підвищене навантаження', cls: 'text-amber' };
+  var rpmPercent = Math.min(100, Math.max(15, ((resA.rpm - 1500) / 3300) * 100));
+  document.getElementById('trip-kpi-time').textContent = formatHours(resA.totalRealHours);
+  document.getElementById('trip-kpi-time-sub').textContent = 'Чистий: ' + formatHours(resA.pureHours);
+  document.getElementById('trip-kpi-cons').innerHTML =
+resA.consumption.toFixed(1) + ' <span class="text-xs font-medium text-muted">л/100</span>';
+  document.getElementById('trip-kpi-cons-sub').textContent = isLpg
+? 'Газ: ' + resA.totalLiters.toFixed(1) + ' л + А-95: ' + resA.warmupLiters.toFixed(1) + ' л'
+: 'Всього: ' + resA.totalLiters.toFixed(1) + ' л';
+  document.getElementById('trip-kpi-cost').innerHTML =
+formatMoney(resA.totalCost) + ' <span class="text-xs font-medium text-muted">грн</span>';
+  document.getElementById('trip-kpi-cost-sub').textContent = formatMoney(resA.costPerPerson) + ' грн / особа';
+  document.getElementById('trip-kpi-rpm').innerHTML =
+formatMoney(resA.rpm) + ' <span class="text-xs font-medium text-muted">об/хв</span>';
+  var rpmSubEl = document.getElementById('trip-kpi-rpm-sub');
+  rpmSubEl.textContent = rpmComfort.text;
+  rpmSubEl.className = 'kpi-sub ' + rpmComfort.cls;
+  document.getElementById('trip-total-mass').textContent = 'Повна маса: ' + formatMoney(resA.totalMass) + ' кг';
+  var zoneEl = document.getElementById('trip-rpm-zone');
+  zoneEl.textContent = rpmComfort.zone;
+  zoneEl.className = 'font-semibold ' + rpmComfort.cls;
+  document.getElementById('trip-rpm-bar').style.width = rpmPercent + '%';
+  document.getElementById('trip-tel-speed').textContent = resA.effectiveAvgSpeed.toFixed(1) + ' км/год';
+  document.getElementById('trip-tel-range-label').textContent = isLpg
+? 'Запас ходу на 1 балоні (34 л*)'
+: 'Запас ходу на 1 баку (45 л*)';
+  document.getElementById('trip-tel-range').textContent = resA.rangeOnTank + ' км';
+  document.getElementById('trip-tel-refuels').textContent =
+resA.refuelsNeeded === 0
+ ? 'Не потрібні'
+ : resA.refuelsNeeded + ' АЗС (+' + resA.refuelsNeeded * CAR_SPECS.refuelTimeMin + ' хв)';
+  document.getElementById('trip-tel-drive').textContent = formatHours(resA.driveHoursWithTraffic);
+  document.getElementById('trip-tel-stops').textContent = resA.totalStopsMinutes + ' хв';
+  document.getElementById('trip-tel-penalty').textContent = '+' + resA.loadPenalty.toFixed(2) + ' л/100 км';
+  document.getElementById('trip-tank-note').textContent = isLpg
+? '* Розрахунок дозаправок враховує 34 л корисного обʼєму тороїдального балона ГБО (42 л з відсікачем 80%).'
+: '* Розрахунок дозаправок враховує 45 л корисного обʼєму бака (50 л мінус 5 л резерву).';
+ } else {
+  var timeDiff = resB.totalRealHours - resA.totalRealHours;
+  var fuelDiff = resB.totalLiters - resA.totalLiters;
+  var costDiff = resB.totalCost - resA.totalCost;
+  var hourPriceAvailable =
+Math.abs(timeDiff) >= 0.05 && ((timeDiff < 0 && costDiff > 0) || (timeDiff > 0 && costDiff < 0));
+  var cmpTimeEl = document.getElementById('cmp-time-diff');
+  cmpTimeEl.textContent = (timeDiff < 0 ? '-' : timeDiff > 0 ? '+' : '') + formatHours(Math.abs(timeDiff));
+  cmpTimeEl.className = 'mono text-lg font-bold ' + (timeDiff <= 0 ? 'text-emerald' : 'text-rose');
+  document.getElementById('cmp-time-sub').textContent =
+timeDiff < 0 ? 'Авто Б приїде швидше' : timeDiff > 0 ? 'Авто Б приїде пізніше' : 'Однаковий час';
+  document.getElementById('cmp-fuel-diff').textContent = (fuelDiff >= 0 ? '+' : '') + fuelDiff.toFixed(1) + ' л';
+  document.getElementById('cmp-cost-sub').textContent =
+(costDiff >= 0 ? '+' : '') + formatMoney(costDiff) + ' грн ' + (costDiff >= 0 ? 'переплати' : 'економії');
+  document.getElementById('cmp-hour-price').textContent = hourPriceAvailable
+? formatMoney(Math.abs(costDiff / timeDiff)) + ' грн/год'
+: '—';
+  document.getElementById('cmp-th-a').textContent = 'Авто А (' + tripState.speedA + ' км/год)';
+  document.getElementById('cmp-th-b').textContent = 'Авто Б (' + tripState.speedB + ' км/год)';
+  var fuelStrA = isLpg
+? resA.totalLiters.toFixed(1) + ' л + ' + resA.warmupLiters.toFixed(1) + ' л А-95'
+: resA.totalLiters.toFixed(1) + ' л';
+  var fuelStrB = isLpg
+? resB.totalLiters.toFixed(1) + ' л + ' + resB.warmupLiters.toFixed(1) + ' л А-95'
+: resB.totalLiters.toFixed(1) + ' л';
+  var rowsHtml =
+'<tr><td class="text-secondary">Чистий час (математичний)</td><td class="text-right mono">' +
+formatHours(resA.pureHours) +
+'</td><td class="text-right mono">' +
+formatHours(resB.pureHours) +
+'</td></tr>' +
+'<tr><td class="font-semibold">Реальний час (трафік + АЗС)</td><td class="text-right mono font-bold text-orange">' +
+formatHours(resA.totalRealHours) +
+'</td><td class="text-right mono font-bold text-sky">' +
+formatHours(resB.totalRealHours) +
+'</td></tr>' +
+'<tr><td class="text-secondary">Реальна середня швидкість</td><td class="text-right mono">' +
+resA.effectiveAvgSpeed.toFixed(1) +
+' км/год</td><td class="text-right mono">' +
+resB.effectiveAvgSpeed.toFixed(1) +
+' км/год</td></tr>' +
+'<tr><td class="text-secondary">Оберти двигуна (5-та пер.)</td><td class="text-right mono">' +
+resA.rpm +
+' об/хв</td><td class="text-right mono">' +
+resB.rpm +
+' об/хв</td></tr>' +
+'<tr><td class="text-secondary">Середня витрата пального</td><td class="text-right mono text-emerald">' +
+resA.consumption.toFixed(1) +
+' л/100км</td><td class="text-right mono text-sky">' +
+resB.consumption.toFixed(1) +
+' л/100км</td></tr>' +
+'<tr><td class="text-secondary">Загалом витрачено пального</td><td class="text-right mono">' +
+fuelStrA +
+'</td><td class="text-right mono">' +
+fuelStrB +
+'</td></tr>' +
+'<tr><td class="text-secondary">' +
+(isLpg ? 'Дозаправок в дорозі (балон 42 л)' : 'Дозаправок в дорозі (бак 50 л)') +
+'</td><td class="text-right mono">' +
+resA.refuelsNeeded +
+'</td><td class="text-right mono">' +
+resB.refuelsNeeded +
+'</td></tr>' +
+'<tr><td class="font-semibold">Загальна вартість пального</td><td class="text-right mono font-bold text-orange">' +
+formatMoney(resA.totalCost) +
+' грн</td><td class="text-right mono font-bold text-sky">' +
+formatMoney(resB.totalCost) +
+' грн</td></tr>';
+  document.getElementById('cmp-table-body').innerHTML = rowsHtml;
+ }
+ document.getElementById('trip-summary-meta').textContent =
+  tripState.routeName + ' · ' + formatMoney(tripState.distance) + ' км';
+ var summaryBody = document.getElementById('trip-summary-body');
+ if (!isCompare) {
+  summaryBody.innerHTML =
+'<div class="grid-2-sm">' +
+'<div class="inset-box">' +
+'<div class="text-xs text-muted">Загальний час у дорозі</div>' +
+'<div class="mono text-xl font-bold text-sky" style="margin-top:0.25rem">' +
+formatHours(resA.totalRealHours) +
+'</div>' +
+'<div class="text-xs text-muted" style="margin-top:0.125rem">Включно з трафіком, зупинками та АЗС</div>' +
+'</div>' +
+'<div class="inset-box">' +
+'<div class="text-xs text-muted">Витрачено пального загалом</div>' +
+'<div class="mono text-xl font-bold text-emerald" style="margin-top:0.25rem">' +
+(isLpg
+ ? resA.totalLiters.toFixed(1) + ' л + ' + resA.warmupLiters.toFixed(1) + ' л'
+ : resA.totalLiters.toFixed(1) + ' л') +
+'</div>' +
+'<div class="text-xs text-muted" style="margin-top:0.125rem">' +
+FUEL_LABELS[tripState.fuelType] +
+'</div>' +
+'</div></div>';
+ } else {
+  summaryBody.innerHTML =
+'<div class="grid-2-sm">' +
+'<div class="inset-box-orange stack-1-5">' +
+'<div class="text-xs font-semibold text-orange">Авто А (' +
+tripState.speedA +
+' км/год)</div>' +
+'<div class="flex-between text-xs"><span class="text-muted">Час:</span><strong class="mono">' +
+formatHours(resA.totalRealHours) +
+'</strong></div>' +
+'<div class="flex-between text-xs"><span class="text-muted">Пальне:</span><strong class="mono text-emerald">' +
+(isLpg
+ ? resA.totalLiters.toFixed(1) + ' л + ' + resA.warmupLiters.toFixed(1) + ' л А-95'
+ : resA.totalLiters.toFixed(1) + ' л') +
+'</strong></div></div>' +
+'<div class="inset-box-sky stack-1-5">' +
+'<div class="text-xs font-semibold text-sky">Авто Б (' +
+tripState.speedB +
+' км/год)</div>' +
+'<div class="flex-between text-xs"><span class="text-muted">Час:</span><strong class="mono">' +
+formatHours(resB.totalRealHours) +
+'</strong></div>' +
+'<div class="flex-between text-xs"><span class="text-muted">Пальне:</span><strong class="mono text-sky">' +
+(isLpg
+ ? resB.totalLiters.toFixed(1) + ' л + ' + resB.warmupLiters.toFixed(1) + ' л А-95'
+ : resB.totalLiters.toFixed(1) + ' л') +
+'</strong></div></div></div>';
+ }
+ var chartPoints = [];
+ for (var s = 60; s <= 170; s += 5) {
+  chartPoints.push(calculateTrip(s, tripState));
+ }
+ var svg = document.getElementById('trip-chart-svg');
+ svg.innerHTML = '';
+ var width = 700;
+ var height = 240;
+ var padLeft = 48;
+ var padRight = 48;
+ var padTop = 18;
+ var padBottom = 30;
+ var plotW = width - padLeft - padRight;
+ var plotH = height - padTop - padBottom;
+ var minSpeed = 60;
+ var maxSpeed = 170;
+ var minCons = 4.0;
+ var maxConsVal = Math.max.apply(
+  null,
+  chartPoints.map(function (d) {
+return d.consumption;
+  })
+ );
+ var maxCons = Math.max(12.5, Math.ceil(maxConsVal + 0.5));
+ var maxTimeVal = Math.max.apply(
+  null,
+  chartPoints.map(function (d) {
+return d.totalRealHours;
+  })
+ );
+ var minTimeVal = Math.min.apply(
+  null,
+  chartPoints.map(function (d) {
+return d.totalRealHours;
+  })
+ );
+ var maxTime = Math.ceil(maxTimeVal + 0.5);
+ var minTime = Math.max(0, Math.floor(minTimeVal - 0.5));
+ function getX(sp) {
+  return padLeft + ((sp - minSpeed) / (maxSpeed - minSpeed)) * plotW;
+ }
+ function getYCons(c) {
+  return padTop + plotH - ((c - minCons) / (maxCons - minCons)) * plotH;
+ }
+ function getYTime(t) {
+  return padTop + plotH - ((t - minTime) / (maxTime - minTime || 1)) * plotH;
+ }
+ for (var i = 0; i <= 4; i++) {
+  var y = padTop + (plotH / 4) * i;
+  var consVal = (maxCons - ((maxCons - minCons) / 4) * i).toFixed(1);
+  var timeVal = (maxTime - ((maxTime - minTime) / 4) * i).toFixed(1);
+  svg.appendChild(
+svgEl('line', {
+ x1: padLeft,
+ y1: y,
+ x2: width - padRight,
+ y2: y,
+ class: 'svg-grid-line',
+ 'stroke-dasharray': '4 4',
+})
+  );
+  var tc = svgEl('text', {
+x: padLeft - 6,
+y: y + 4,
+fill: 'var(--emerald-text)',
+'font-family': 'var(--font-sans)',
+'font-variant-numeric': 'tabular-nums',
+'font-size': 11,
+'text-anchor': 'end',
+  });
+  tc.textContent = consVal + 'л';
+  svg.appendChild(tc);
+  var tt = svgEl('text', {
+x: width - padRight + 6,
+y: y + 4,
+fill: 'var(--sky-text)',
+'font-family': 'var(--font-sans)',
+'font-variant-numeric': 'tabular-nums',
+'font-size': 11,
+'text-anchor': 'start',
+  });
+  tt.textContent = timeVal + 'г';
+  svg.appendChild(tt);
+ }
+ [60, 80, 90, 110, 130, 150, 170].forEach(function (sp) {
+  var x = getX(sp);
+  svg.appendChild(svgEl('line', { x1: x, y1: padTop, x2: x, y2: height - padBottom, class: 'svg-grid-line' }));
+  var tx = svgEl('text', { x: x, y: height - 8, class: 'svg-axis-label', 'text-anchor': 'middle' });
+  tx.textContent = String(sp);
+  svg.appendChild(tx);
+ });
+ var consPath = chartPoints
+  .map(function (d, idx) {
+return (idx === 0 ? 'M ' : 'L ') + getX(d.cruiseSpeed).toFixed(1) + ' ' + getYCons(d.consumption).toFixed(1);
+  })
+  .join(' ');
+ var timePath = chartPoints
+  .map(function (d, idx) {
+return (idx === 0 ? 'M ' : 'L ') + getX(d.cruiseSpeed).toFixed(1) + ' ' + getYTime(d.totalRealHours).toFixed(1);
+  })
+  .join(' ');
+ svg.appendChild(
+  svgEl('path', { d: consPath, fill: 'none', stroke: '#10b981', 'stroke-width': 2.75, 'stroke-linecap': 'round' })
+ );
+ svg.appendChild(
+  svgEl('path', { d: timePath, fill: 'none', stroke: '#0ea5e9', 'stroke-width': 2.75, 'stroke-linecap': 'round' })
+ );
+ svg.appendChild(
+  svgEl('line', {
+x1: getX(tripState.speedA),
+y1: padTop,
+x2: getX(tripState.speedA),
+y2: height - padBottom,
+stroke: '#f97316',
+'stroke-width': 1.5,
+'stroke-dasharray': '3 3',
+  })
+ );
+ svg.appendChild(
+  svgEl('circle', {
+cx: getX(tripState.speedA),
+cy: getYCons(resA.consumption),
+r: 5,
+fill: '#f97316',
+stroke: 'var(--bg-surface)',
+'stroke-width': 2,
+  })
+ );
+ svg.appendChild(
+  svgEl('circle', {
+cx: getX(tripState.speedA),
+cy: getYTime(resA.totalRealHours),
+r: 5,
+fill: '#f97316',
+stroke: 'var(--bg-surface)',
+'stroke-width': 2,
+  })
+ );
+ if (isCompare) {
+  svg.appendChild(
+svgEl('line', {
+ x1: getX(tripState.speedB),
+ y1: padTop,
+ x2: getX(tripState.speedB),
+ y2: height - padBottom,
+ stroke: '#0ea5e9',
+ 'stroke-width': 1.5,
+ 'stroke-dasharray': '3 3',
+})
+  );
+  svg.appendChild(
+svgEl('circle', {
+ cx: getX(tripState.speedB),
+ cy: getYCons(resB.consumption),
+ r: 5.5,
+ fill: '#0ea5e9',
+ stroke: 'var(--bg-surface)',
+ 'stroke-width': 2,
+})
+  );
+  svg.appendChild(
+svgEl('circle', {
+ cx: getX(tripState.speedB),
+ cy: getYTime(resB.totalRealHours),
+ r: 5.5,
+ fill: '#0ea5e9',
+ stroke: 'var(--bg-surface)',
+ 'stroke-width': 2,
+})
+  );
+ }
+ chartPoints.forEach(function (pt) {
+  var rect = svgEl('rect', {
+x: getX(pt.cruiseSpeed) - plotW / chartPoints.length / 2,
+y: padTop,
+width: plotW / chartPoints.length,
+height: plotH,
+fill: 'transparent',
+style: 'cursor: crosshair',
+  });
+  rect.addEventListener('mouseenter', function () {
+tripState.hoveredSpeed = pt.cruiseSpeed;
+renderTripHoverBar(chartPoints);
+  });
+  svg.appendChild(rect);
+ });
+ svg.onmouseleave = function () {
+  tripState.hoveredSpeed = null;
+  renderTripHoverBar(chartPoints);
+ };
+ renderTripHoverBar(chartPoints);
+}
+document.getElementById('trip-mode-single').addEventListener('click', function () {
+ tripState.mode = 'single';
+ renderTrip();
+});
+document.getElementById('trip-mode-compare').addEventListener('click', function () {
+ tripState.mode = 'compare';
+ renderTrip();
+});
+bindNumberRangePair('trip-distance', 'trip-distance-range', 20, 5000, 'accent', function (v) {
+ tripState.distance = v;
+ tripState.routeName = 'Власний (' + v + ' км)';
+ renderTrip();
+});
+var speedARange = document.getElementById('trip-speed-a');
+speedARange.addEventListener('input', function () {
+ tripState.speedA = parseFloat(speedARange.value);
+ setSliderFill(speedARange, tripState.speedA, 'accent');
+ renderTrip();
+});
+var speedBRange = document.getElementById('trip-speed-b');
+speedBRange.addEventListener('input', function () {
+ tripState.speedB = parseFloat(speedBRange.value);
+ setSliderFill(speedBRange, tripState.speedB, 'sky');
+ renderTrip();
+});
+document.getElementById('trip-road-condition').addEventListener('change', function (e) {
+ tripState.roadCondition = e.target.value;
+ renderTrip();
+});
+document.getElementById('trip-stops-count').addEventListener('change', function (e) {
+ tripState.stopsCount = parseInt(e.target.value, 10);
+ renderTrip();
+});
+document.getElementById('trip-stop-duration').addEventListener('change', function (e) {
+ tripState.stopDuration = parseInt(e.target.value, 10);
+ renderTrip();
+});
+var cargoRange = document.getElementById('trip-cargo');
+cargoRange.addEventListener('input', function () {
+ tripState.cargoWeight = parseFloat(cargoRange.value);
+ setSliderFill(cargoRange, tripState.cargoWeight, 'accent');
+ renderTrip();
+});
+document.getElementById('trip-ac').addEventListener('change', function (e) {
+ tripState.acOn = e.target.checked;
+ renderTrip();
+});
+document.getElementById('trip-fuel-type').addEventListener('change', function (e) {
+ var nextType = e.target.value;
+ tripState.fuelType = nextType;
+ var defaults = { a95: 75.0, a95p: 78.5, lpg: 35.5 };
+ tripState.fuelPrice = defaults[nextType];
+ document.getElementById('trip-fuel-price').value = String(tripState.fuelPrice);
+ setSliderFill(document.getElementById('trip-fuel-price-range'), tripState.fuelPrice, 'accent');
+ renderTrip();
+});
+bindNumberRangePair('trip-fuel-price', 'trip-fuel-price-range', 20, 120, 'accent', function (v) {
+ tripState.fuelPrice = v;
+ renderTrip();
+});
+document.getElementById('trip-warmup-cons').addEventListener('input', function (e) {
+ var v = parseFloat(e.target.value);
+ if (!Number.isNaN(v) && v >= 0) {
+  tripState.warmupCons = clamp(v, 0, 5);
+  renderTrip();
+ }
+});
+document.getElementById('trip-warmup-price').addEventListener('input', function (e) {
+ var v = parseFloat(e.target.value);
+ if (!Number.isNaN(v) && v > 0) {
+  tripState.warmupPetrolPrice = clamp(v, 20, 150);
+  renderTrip();
+ }
+});
+setSliderFill(document.getElementById('trip-distance-range'), tripState.distance, 'accent');
+setSliderFill(speedARange, tripState.speedA, 'accent');
+setSliderFill(speedBRange, tripState.speedB, 'sky');
+setSliderFill(cargoRange, tripState.cargoWeight, 'accent');
+setSliderFill(document.getElementById('trip-fuel-price-range'), tripState.fuelPrice, 'accent');
+var TCO_PRESETS = {
+ balanced: {
+  label: 'Змішаний (15 тис. км · 8 р.)',
+  values: {
+purchasePrice: 653000,
+years: 8,
+annualKm: 15000,
+cityShare: 50,
+cityFuel: 8.8,
+highwayFuel: 5.5,
+fuelPrice: 75,
+annualService: 6000,
+annualInsurance: 4500,
+depreciationRate: 11,
+agingFactor: true,
+  },
+ },
+ city: {
+  label: 'Міський (10 тис. км · 5 р.)',
+  values: {
+purchasePrice: 653000,
+years: 5,
+annualKm: 10000,
+cityShare: 85,
+cityFuel: 8.8,
+highwayFuel: 5.5,
+fuelPrice: 75,
+annualService: 6000,
+annualInsurance: 4500,
+depreciationRate: 12,
+agingFactor: true,
+  },
+ },
+ highway: {
+  label: 'Трасовий (25 тис. км · 6 р.)',
+  values: {
+purchasePrice: 653000,
+years: 6,
+annualKm: 25000,
+cityShare: 20,
+cityFuel: 8.8,
+highwayFuel: 5.5,
+fuelPrice: 75,
+annualService: 6000,
+annualInsurance: 4500,
+depreciationRate: 13,
+agingFactor: true,
+  },
+ },
+};
+var tcoState = Object.assign({}, TCO_PRESETS.balanced.values);
+var activeTcoPreset = 'balanced';
+var hoveredTcoYear = null;
+function calculateTcoSeries(state) {
+ var blendedFuel =
+  (state.cityShare / 100) * state.cityFuel + ((100 - state.cityShare) / 100) * state.highwayFuel;
+ var cumFuel = 0;
+ var cumService = 0;
+ var cumInsurance = 0;
+ var prevValue = state.purchasePrice;
+ var rows = [];
+ for (var y = 1; y <= state.years; y++) {
+  var fuelCost = (state.annualKm / 100) * blendedFuel * state.fuelPrice;
+  var serviceCost = state.annualService * (state.agingFactor && y > 3 ? Math.pow(1.12, y - 3) : 1);
+  var insuranceCost = state.annualInsurance;
+  var currentValue = state.purchasePrice * Math.pow(1 - state.depreciationRate / 100, y);
+  var yearDepreciation = Math.max(0, prevValue - currentValue);
+  prevValue = currentValue;
+  cumFuel += fuelCost;
+  cumService += serviceCost;
+  cumInsurance += insuranceCost;
+  var cumDepreciation = Math.max(0, state.purchasePrice - currentValue);
+  var yearTotal = fuelCost + serviceCost + insuranceCost + yearDepreciation;
+  var cumTotal = cumFuel + cumService + cumInsurance + cumDepreciation;
+  rows.push({
+year: y,
+km: state.annualKm,
+fuelCost: fuelCost,
+serviceCost: serviceCost,
+insuranceCost: insuranceCost,
+yearDepreciation: yearDepreciation,
+cumFuel: cumFuel,
+cumService: cumService,
+cumInsurance: cumInsurance,
+cumDepreciation: cumDepreciation,
+currentValue: currentValue,
+yearTotal: yearTotal,
+cumTotal: cumTotal,
+  });
+ }
+ var last = rows.length
+  ? rows[rows.length - 1]
+  : { cumTotal: 0, cumDepreciation: 0, currentValue: state.purchasePrice };
+ var totalKm = state.annualKm * state.years;
+ return {
+  rows: rows,
+  totalNet: last.cumTotal,
+  totalKm: totalKm,
+  perKm: totalKm > 0 ? last.cumTotal / totalKm : 0,
+  perMonth: state.years * 12 > 0 ? last.cumTotal / (state.years * 12) : 0,
+  residualValue: last.currentValue,
+  totalDepreciation: last.cumDepreciation,
+ };
+}
+function syncTcoInputs() {
+ document.getElementById('tco-purchase-price').value = String(tcoState.purchasePrice);
+ setSliderFill(document.getElementById('tco-purchase-price-range'), tcoState.purchasePrice, 'accent');
+ document.getElementById('tco-years').value = String(tcoState.years);
+ setSliderFill(document.getElementById('tco-years-range'), tcoState.years, 'accent');
+ document.getElementById('tco-annual-km').value = String(tcoState.annualKm);
+ setSliderFill(document.getElementById('tco-annual-km-range'), tcoState.annualKm, 'accent');
+ setSliderFill(document.getElementById('tco-city-share'), tcoState.cityShare, 'accent');
+ document.getElementById('tco-city-fuel').value = String(tcoState.cityFuel);
+ setSliderFill(document.getElementById('tco-city-fuel-range'), tcoState.cityFuel, 'accent');
+ document.getElementById('tco-highway-fuel').value = String(tcoState.highwayFuel);
+ setSliderFill(document.getElementById('tco-highway-fuel-range'), tcoState.highwayFuel, 'accent');
+ document.getElementById('tco-fuel-price').value = String(tcoState.fuelPrice);
+ setSliderFill(document.getElementById('tco-fuel-price-range'), tcoState.fuelPrice, 'accent');
+ document.getElementById('tco-annual-service').value = String(tcoState.annualService);
+ setSliderFill(document.getElementById('tco-annual-service-range'), tcoState.annualService, 'accent');
+ document.getElementById('tco-annual-insurance').value = String(tcoState.annualInsurance);
+ setSliderFill(document.getElementById('tco-annual-insurance-range'), tcoState.annualInsurance, 'accent');
+ document.getElementById('tco-depreciation').value = String(tcoState.depreciationRate);
+ setSliderFill(document.getElementById('tco-depreciation-range'), tcoState.depreciationRate, 'accent');
+ document.getElementById('tco-aging').checked = tcoState.agingFactor;
+}
+function renderTcoPresets() {
+ var wrap = document.getElementById('tco-presets');
+ wrap.innerHTML = '';
+ ['balanced', 'city', 'highway'].forEach(function (key) {
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'preset-btn' + (activeTcoPreset === key ? ' active-orange' : '');
+  btn.textContent = TCO_PRESETS[key].label;
+  btn.addEventListener('click', function () {
+activeTcoPreset = key;
+tcoState = Object.assign({}, TCO_PRESETS[key].values);
+syncTcoInputs();
+renderTco();
+  });
+  wrap.appendChild(btn);
+ });
+}
+function renderTcoHoverBar(rows) {
+ var bar = document.getElementById('tco-chart-hover');
+ if (hoveredTcoYear === null) {
+  bar.classList.add('hidden');
+  return;
+ }
+ var row = rows.find(function (r) {
+  return r.year === hoveredTcoYear;
+ });
+ if (!row) {
+  bar.classList.add('hidden');
+  return;
+ }
+ bar.classList.remove('hidden');
+ bar.innerHTML =
+  '<span class="font-semibold">Рік ' +
+  row.year +
+  '</span>' +
+  '<span>Пальне: ' +
+  formatInt(row.cumFuel) +
+  '</span>' +
+  '<span>ТО: ' +
+  formatInt(row.cumService) +
+  '</span>' +
+  '<span>Страх.: ' +
+  formatInt(row.cumInsurance) +
+  '</span>' +
+  '<span>Аморт.: ' +
+  formatInt(row.cumDepreciation) +
+  '</span>' +
+  '<span class="font-bold text-primary">Разом: ' +
+  formatInt(row.cumTotal) +
+  ' грн</span>';
+}
+function renderTco() {
+ renderTcoPresets();
+ document.getElementById('tco-city-share-disp').textContent =
+  tcoState.cityShare + '% / ' + (100 - tcoState.cityShare) + '%';
+ var calc = calculateTcoSeries(tcoState);
+ document.getElementById('tco-kpi-net').textContent = formatInt(calc.totalNet) + ' грн';
+ document.getElementById('tco-kpi-net-sub').textContent =
+  'За ' + tcoState.years + ' р. (' + formatInt(calc.totalKm) + ' км)';
+ document.getElementById('tco-kpi-km').textContent =
+  calc.totalKm > 0 ? formatDec(calc.perKm, 2) + ' грн/км' : '—';
+ document.getElementById('tco-kpi-km-sub').textContent = formatInt(tcoState.annualKm) + ' км/рік';
+ document.getElementById('tco-kpi-month').textContent = formatInt(calc.perMonth) + ' грн/міс';
+ document.getElementById('tco-kpi-res').textContent = formatInt(calc.residualValue) + ' грн';
+ document.getElementById('tco-kpi-res-sub').textContent = 'Втрата: ' + formatInt(calc.totalDepreciation) + ' грн';
+ var warnings = [];
+ if (tcoState.annualKm === 0) warnings.push('Річний пробіг 0 км: витрати на пальне та за 1 км дорівнюють 0.');
+ if (tcoState.purchasePrice === 0) warnings.push('Ціна авто 0 грн: амортизація дорівнює 0.');
+ var warnBox = document.getElementById('tco-warnings');
+ warnBox.classList.toggle('hidden', warnings.length === 0);
+ warnBox.textContent = warnings.join(' ');
+ var tbody = document.getElementById('tco-table-body');
+ tbody.innerHTML = calc.rows
+  .map(function (r) {
+return (
+ '<tr>' +
+ '<td class="text-left font-medium">Рік ' + r.year + '</td>' +
+ '<td class="text-right mono">' + formatInt(r.km) + '</td>' +
+ '<td class="text-right mono">' + formatInt(r.fuelCost) + '</td>' +
+ '<td class="text-right mono">' + formatInt(r.serviceCost) + '</td>' +
+ '<td class="text-right mono">' + formatInt(r.insuranceCost) + '</td>' +
+ '<td class="text-right mono">' + formatInt(r.yearDepreciation) + '</td>' +
+ '<td class="text-right mono">' + formatInt(r.yearTotal) + '</td>' +
+ '<td class="text-right mono font-bold">' + formatInt(r.cumTotal) + '</td>' +
+ '</tr>'
+);
+  })
+  .join('');
+ var svg = document.getElementById('tco-chart-svg');
+ svg.innerHTML = '';
+ var width = 760;
+ var height = 290;
+ var padLeft = 72;
+ var padRight = 18;
+ var padTop = 20;
+ var padBottom = 36;
+ var plotW = width - padLeft - padRight;
+ var plotH = height - padTop - padBottom;
+ var maxVal = Math.max.apply(
+  null,
+  [1000].concat(
+calc.rows.map(function (r) {
+ return r.cumTotal;
+})
+  )
+ );
+ var n = calc.rows.length;
+ var stepW = plotW / Math.max(1, n);
+ var barW = Math.min(44, Math.max(10, stepW * 0.62));
+ for (var i = 0; i <= 4; i++) {
+  var ratio = i / 4;
+  var y = padTop + plotH - ratio * plotH;
+  svg.appendChild(svgEl('line', { x1: padLeft, y1: y, x2: width - padRight, y2: y, class: 'svg-grid-line' }));
+  var txt = svgEl('text', { x: padLeft - 8, y: y + 4, 'text-anchor': 'end', class: 'svg-axis-label' });
+  txt.textContent = Math.round((maxVal * ratio) / 1000).toLocaleString('uk-UA') + ' тис.';
+  svg.appendChild(txt);
+ }
+ var barGroups = [];
+ function updateBarOpacity() {
+  barGroups.forEach(function (item) {
+item.g.setAttribute('opacity', hoveredTcoYear !== null && hoveredTcoYear !== item.year ? '0.65' : '1');
+  });
+ }
+ calc.rows.forEach(function (r, idx) {
+  var xCenter = padLeft + idx * stepW + stepW / 2;
+  var x = xCenter - barW / 2;
+  var hFuel = (r.cumFuel / maxVal) * plotH;
+  var hService = (r.cumService / maxVal) * plotH;
+  var hIns = (r.cumInsurance / maxVal) * plotH;
+  var hDep = (r.cumDepreciation / maxVal) * plotH;
+  var yFuel = padTop + plotH - hFuel;
+  var yService = yFuel - hService;
+  var yIns = yService - hIns;
+  var yDep = yIns - hDep;
+  var g = svgEl('g', { style: 'cursor: pointer' });
+  if (hFuel > 0.2) g.appendChild(svgEl('rect', { x: x, y: yFuel, width: barW, height: hFuel, fill: '#0d9488', rx: 2 }));
+  if (hService > 0.2) g.appendChild(svgEl('rect', { x: x, y: yService, width: barW, height: hService, fill: '#2563eb', rx: 2 }));
+  if (hIns > 0.2) g.appendChild(svgEl('rect', { x: x, y: yIns, width: barW, height: hIns, fill: '#d97706', rx: 2 }));
+  if (hDep > 0.2) g.appendChild(svgEl('rect', { x: x, y: yDep, width: barW, height: hDep, fill: '#64748b', rx: 2 }));
+  var showLabel = idx % (n > 12 ? 2 : 1) === 0 || idx === n - 1;
+  if (showLabel) {
+var lbl = svgEl('text', {
+ x: xCenter,
+ y: padTop + plotH + 18,
+ 'text-anchor': 'middle',
+ class: 'svg-axis-label',
+});
+lbl.textContent = r.year + ' р.';
+g.appendChild(lbl);
+  }
+  g.appendChild(
+svgEl('rect', {
+ x: padLeft + idx * stepW,
+ y: padTop,
+ width: stepW,
+ height: plotH,
+ fill: 'transparent',
+})
+  );
+  g.addEventListener('mouseenter', function () {
+hoveredTcoYear = r.year;
+updateBarOpacity();
+renderTcoHoverBar(calc.rows);
+  });
+  barGroups.push({ year: r.year, g: g });
+  svg.appendChild(g);
+ });
+ svg.onmouseleave = function () {
+  hoveredTcoYear = null;
+  updateBarOpacity();
+  renderTcoHoverBar(calc.rows);
+ };
+ updateBarOpacity();
+ renderTcoHoverBar(calc.rows);
+}
+function updateTcoField(key, val) {
+ activeTcoPreset = null;
+ tcoState[key] = val;
+ renderTco();
+}
+bindNumberRangePair('tco-purchase-price', 'tco-purchase-price-range', 0, 20000000, 'accent', function (v) {
+ updateTcoField('purchasePrice', v);
+});
+bindNumberRangePair('tco-years', 'tco-years-range', 1, 20, 'accent', function (v) {
+ updateTcoField('years', Math.round(v));
+});
+bindNumberRangePair('tco-annual-km', 'tco-annual-km-range', 0, 200000, 'accent', function (v) {
+ updateTcoField('annualKm', v);
+});
+var tcoCityShareRange = document.getElementById('tco-city-share');
+tcoCityShareRange.addEventListener('input', function () {
+ var v = parseFloat(tcoCityShareRange.value);
+ setSliderFill(tcoCityShareRange, v, 'accent');
+ updateTcoField('cityShare', v);
+});
+bindNumberRangePair('tco-city-fuel', 'tco-city-fuel-range', 0, 40, 'accent', function (v) {
+ updateTcoField('cityFuel', v);
+});
+bindNumberRangePair('tco-highway-fuel', 'tco-highway-fuel-range', 0, 40, 'accent', function (v) {
+ updateTcoField('highwayFuel', v);
+});
+bindNumberRangePair('tco-fuel-price', 'tco-fuel-price-range', 0, 300, 'accent', function (v) {
+ updateTcoField('fuelPrice', v);
+});
+bindNumberRangePair('tco-annual-service', 'tco-annual-service-range', 0, 1000000, 'accent', function (v) {
+ updateTcoField('annualService', v);
+});
+bindNumberRangePair('tco-annual-insurance', 'tco-annual-insurance-range', 0, 500000, 'accent', function (v) {
+ updateTcoField('annualInsurance', v);
+});
+bindNumberRangePair('tco-depreciation', 'tco-depreciation-range', 0, 60, 'accent', function (v) {
+ updateTcoField('depreciationRate', v);
+});
+document.getElementById('tco-aging').addEventListener('change', function (e) {
+ updateTcoField('agingFactor', e.target.checked);
+});
+syncTcoInputs();
+var AVAILABLE_YEARS = [1, 2, 3, 4, 5, 6, 7, 8, 10];
+var DEFAULT_GBO_STATE = {
+ petrolPrice: 75.0,
+ gasPrice: 59.9,
+ gboCost: 35000,
+ annualMileage: 15000,
+ cityShare: 50,
+ basePetrolCons: 7.15,
+ gasOverconsumption: 18,
+ warmupPetrol: 0.6,
+ horizonYears: 6,
+ includeRegistration: true,
+ includeMaintenance: true,
+ includeSparkPlugs: true,
+};
+var gboState = Object.assign({}, DEFAULT_GBO_STATE);
+var isBasePetrolManual = false;
+var hoveredGboYear = null;
+function calculateGbo(state) {
+ var totalHorizonKm = state.annualMileage * state.horizonYears;
+ var ratioPct = state.petrolPrice > 0 ? (state.gasPrice / state.petrolPrice) * 100 : 0;
+ var gasCons100 = state.basePetrolCons * (1 + state.gasOverconsumption / 100);
+ var petrolCost100 = state.basePetrolCons * state.petrolPrice;
+ var gasFuelCost100 = gasCons100 * state.gasPrice + state.warmupPetrol * state.petrolPrice;
+ var fuelDiff100 = petrolCost100 - gasFuelCost100;
+ var extraService100 = (state.includeMaintenance ? 1500 / 100 : 0) + (state.includeSparkPlugs ? 4 : 0);
+ var netSavings100 = fuelDiff100 - extraService100;
+ var annualSavings = (state.annualMileage / 100) * netSavings100;
+ var initialInvestment = state.gboCost + (state.includeRegistration ? 1100 : 0);
+ var paybackKm = Infinity;
+ var paybackYears = Infinity;
+ if (netSavings100 > 0 && state.annualMileage > 0) {
+  paybackKm = (initialInvestment / netSavings100) * 100;
+  paybackYears = paybackKm / state.annualMileage;
+ }
+ var totalBalance = annualSavings * state.horizonYears - initialInvestment;
+ var series = [];
+ for (var y = 0; y <= state.horizonYears; y++) {
+  var km = y * state.annualMileage;
+  var cumPetrol = (km / 100) * petrolCost100;
+  var cumGas = initialInvestment + (km / 100) * (gasFuelCost100 + extraService100);
+  series.push({ year: y, km: km, cumPetrol: cumPetrol, cumGas: cumGas, balance: cumPetrol - cumGas });
+ }
+ return {
+  totalHorizonKm: totalHorizonKm,
+  ratioPct: ratioPct,
+  gasCons100: gasCons100,
+  petrolCost100: petrolCost100,
+  gasFuelCost100: gasFuelCost100,
+  fuelDiff100: fuelDiff100,
+  extraService100: extraService100,
+  netSavings100: netSavings100,
+  annualSavings: annualSavings,
+  initialInvestment: initialInvestment,
+  paybackKm: paybackKm,
+  paybackYears: paybackYears,
+  totalBalance: totalBalance,
+  series: series,
+ };
+}
+function syncGboInputs() {
+ document.getElementById('gbo-petrol-price').value = String(gboState.petrolPrice);
+ setSliderFill(document.getElementById('gbo-petrol-price-range'), gboState.petrolPrice, 'accent');
+ document.getElementById('gbo-gas-price').value = String(gboState.gasPrice);
+ setSliderFill(document.getElementById('gbo-gas-price-range'), gboState.gasPrice, 'sky');
+ document.getElementById('gbo-cost').value = String(gboState.gboCost);
+ setSliderFill(document.getElementById('gbo-cost-range'), gboState.gboCost, 'accent');
+ document.getElementById('gbo-annual-mileage').value = String(gboState.annualMileage);
+ setSliderFill(document.getElementById('gbo-annual-mileage-range'), gboState.annualMileage, 'accent');
+ var gboCityShareEl = document.getElementById('gbo-city-share');
+ var gboHighwayShare = 100 - gboState.cityShare;
+ gboCityShareEl.value = String(gboHighwayShare);
+ setSliderFill(gboCityShareEl, gboHighwayShare, 'accent');
+ document.getElementById('gbo-base-cons').value = String(gboState.basePetrolCons);
+ document.getElementById('gbo-overcons').value = String(gboState.gasOverconsumption);
+ document.getElementById('gbo-warmup').value = String(gboState.warmupPetrol);
+ document.getElementById('gbo-inc-reg').checked = gboState.includeRegistration;
+ document.getElementById('gbo-inc-maint').checked = gboState.includeMaintenance;
+ document.getElementById('gbo-inc-spark').checked = gboState.includeSparkPlugs;
+}
+function renderGboHorizonButtons() {
+ var wrap = document.getElementById('gbo-horizon-btns');
+ wrap.innerHTML = '';
+ AVAILABLE_YEARS.forEach(function (yr) {
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'choice-btn mono' + (gboState.horizonYears === yr ? ' active-sky' : '');
+  btn.style.padding = '0.375rem 0.625rem';
+  btn.textContent = yr + ' р.';
+  btn.addEventListener('click', function () {
+gboState.horizonYears = yr;
+renderGbo();
+  });
+  wrap.appendChild(btn);
+ });
+}
+function renderGboHoverBar(series) {
+ var bar = document.getElementById('gbo-chart-hover');
+ if (hoveredGboYear === null) {
+  bar.classList.add('hidden');
+  return;
+ }
+ var pt = series.find(function (p) {
+  return p.year === hoveredGboYear;
+ });
+ if (!pt) {
+  bar.classList.add('hidden');
+  return;
+ }
+ bar.classList.remove('hidden');
+ bar.innerHTML =
+  '<span>' +
+  pt.year +
+  ' ' +
+  getYearWord(pt.year) +
+  ' (' +
+  formatInt(pt.km) +
+  ' км)</span>' +
+  '<span class="text-amber">Бензин: ' +
+  formatInt(pt.cumPetrol) +
+  ' грн</span>' +
+  '<span class="text-sky">ГБО: ' +
+  formatInt(pt.cumGas) +
+  ' грн</span>' +
+  '<span class="font-bold ' +
+  (pt.balance >= 0 ? 'text-emerald' : 'text-rose') +
+  '">Баланс: ' +
+  (pt.balance >= 0 ? '+' : '') +
+  formatInt(pt.balance) +
+  ' грн</span>';
+}
+function renderGbo() {
+ var res = calculateGbo(gboState);
+ document.getElementById('gbo-city-share-disp').textContent =
+  gboState.cityShare + '% місто / ' + (100 - gboState.cityShare) + '% траса';
+ document.getElementById('gbo-horizon-disp').textContent =
+  gboState.horizonYears + ' ' + getYearWord(gboState.horizonYears) + ' (' + formatInt(res.totalHorizonKm) + ' км)';
+ renderGboHorizonButtons();
+ var ratioTone =
+  res.ratioPct <= 58
+? { cls: 'text-emerald', label: 'Вигідно (≤58%)' }
+: res.ratioPct <= 70
+? { cls: 'text-amber', label: 'Помірно (58–70%)' }
+: { cls: 'text-rose', label: 'Невигідно (>70%)' };
+ var ratioEl = document.getElementById('gbo-kpi-ratio');
+ ratioEl.textContent = formatDec(res.ratioPct, 1) + '%';
+ ratioEl.className = 'kpi-value ' + ratioTone.cls;
+ document.getElementById('gbo-kpi-ratio-sub').textContent = ratioTone.label;
+ document.getElementById('gbo-kpi-p100').textContent = formatDec(res.petrolCost100, 1) + ' грн';
+ document.getElementById('gbo-kpi-g100').textContent = formatDec(res.gasFuelCost100, 1) + ' грн';
+ document.getElementById('gbo-kpi-diff100').textContent =
+  'Різниця: ' + (res.fuelDiff100 >= 0 ? '+' : '') + formatDec(res.fuelDiff100, 1) + ' грн/100км';
+ var annualEl = document.getElementById('gbo-kpi-annual');
+ annualEl.textContent = (res.annualSavings >= 0 ? '+' : '') + formatInt(res.annualSavings) + ' грн';
+ annualEl.className = 'kpi-value ' + (res.annualSavings > 0 ? 'text-emerald' : 'text-rose');
+ document.getElementById('gbo-kpi-annual-sub').textContent =
+  'З ТО: ' + (res.netSavings100 >= 0 ? '+' : '') + formatDec(res.netSavings100, 1) + ' грн/100км';
+ var paybackText;
+ if (res.netSavings100 <= 0 || !Number.isFinite(res.paybackKm)) {
+  paybackText = { km: 'Ніколи (мінус)', time: 'ГБО генерує збиток', cls: 'text-rose' };
+ } else {
+  var wYears = Math.floor(res.paybackYears);
+  var months = Math.round((res.paybackYears - wYears) * 12);
+  var timeStr = (
+'~' +
+(wYears > 0 ? wYears + ' ' + getYearWord(wYears) + ' ' : '') +
+(months > 0 || wYears === 0 ? months + ' міс.' : '')
+  ).trim();
+  paybackText = {
+km: formatInt(res.paybackKm) + ' км',
+time: timeStr,
+cls: res.paybackYears <= gboState.horizonYears ? 'text-emerald' : 'text-amber',
+  };
+ }
+ var pbEl = document.getElementById('gbo-kpi-payback');
+ pbEl.textContent = paybackText.km;
+ pbEl.className = 'kpi-value text-lg ' + paybackText.cls;
+ document.getElementById('gbo-kpi-payback-time').textContent = paybackText.time;
+ document.getElementById('gbo-kpi-start').textContent = 'Старт: ' + formatInt(res.initialInvestment) + ' грн';
+ var banner = document.getElementById('gbo-verdict-banner');
+ var vTitle = document.getElementById('gbo-verdict-title');
+ var vDesc = document.getElementById('gbo-verdict-desc');
+ var vBadgeLabel = document.getElementById('gbo-verdict-badge-label');
+ var vBalance = document.getElementById('gbo-verdict-balance');
+ var yrWord = getYearWord(gboState.horizonYears);
+ if (res.totalBalance > 0) {
+  banner.className = 'verdict-banner';
+  vTitle.textContent = 'ГБО окупиться і принесе економію за ' + gboState.horizonYears + ' ' + yrWord;
+  vDesc.innerHTML =
+'Обладнання відпрацює вартість на пробігу <strong class="mono">' +
+formatInt(res.paybackKm) +
+' км</strong>. Чиста економія до кінця періоду складе <strong class="mono text-emerald-strong">+' +
+formatInt(res.totalBalance) +
+' грн</strong>.';
+  vBalance.className = 'mono text-lg font-bold text-emerald';
+ } else if (res.netSavings100 <= 0) {
+  banner.className = 'verdict-banner danger';
+  vTitle.textContent = 'Критично невигідно: їзда на газу дорожча за бензин';
+  vDesc.innerHTML =
+'Через перевитрату газу (+' +
+gboState.gasOverconsumption +
+'%), прогрів та ТО кожні 100 км дорожчі за бензин. Збиток за ' +
+gboState.horizonYears +
+' ' +
+yrWord +
+': <strong class="mono text-rose-strong">' +
+formatInt(res.totalBalance) +
+' грн</strong>.';
+  vBalance.className = 'mono text-lg font-bold text-rose';
+ } else {
+  banner.className = 'verdict-banner warn';
+  vTitle.textContent = 'ГБО не встигне окупитися за ' + gboState.horizonYears + ' ' + yrWord;
+  vDesc.innerHTML =
+'За ' +
+formatInt(res.totalHorizonKm) +
+' км економія не покриє старт (' +
+formatInt(res.initialInvestment) +
+' грн). Для окупності потрібно проїхати <strong class="mono">' +
+formatInt(res.paybackKm) +
+' км</strong>.';
+  vBalance.className = 'mono text-lg font-bold text-amber';
+ }
+ vBadgeLabel.textContent = 'Баланс за ' + gboState.horizonYears + ' ' + yrWord;
+ vBalance.textContent = (res.totalBalance >= 0 ? '+' : '') + formatInt(res.totalBalance) + ' грн';
+ document.getElementById('gbo-table-meta').textContent =
+  'Газ: ' + formatDec(res.gasCons100, 2) + ' л + Бензин: ' + formatDec(gboState.warmupPetrol, 2) + ' л / 100 км';
+ document.getElementById('gbo-table-body').innerHTML = res.series
+  .filter(function (r) {
+return r.year > 0;
+  })
+  .map(function (r) {
+return (
+ '<tr>' +
+ '<td class="text-left font-medium">' +
+ r.year +
+ ' ' +
+ getYearWord(r.year) +
+ '</td>' +
+ '<td class="text-right mono">' +
+ formatInt(r.km) +
+ ' км</td>' +
+ '<td class="text-right mono text-amber">' +
+ formatInt(r.cumPetrol) +
+ ' грн</td>' +
+ '<td class="text-right mono text-sky">' +
+ formatInt(r.cumGas) +
+ ' грн</td>' +
+ '<td class="text-right mono font-bold ' +
+ (r.balance >= 0 ? 'text-emerald' : 'text-rose') +
+ '">' +
+ (r.balance >= 0 ? '+' : '') +
+ formatInt(r.balance) +
+ ' грн</td>' +
+ '</tr>'
+);
+  })
+  .join('');
+ var svg = document.getElementById('gbo-chart-svg');
+ svg.innerHTML = '';
+ var width = 720;
+ var height = 250;
+ var padLeft = 64;
+ var padRight = 22;
+ var padTop = 20;
+ var padBottom = 30;
+ var plotW = width - padLeft - padRight;
+ var plotH = height - padTop - padBottom;
+ var maxVal =
+  Math.max.apply(
+null,
+[50000].concat(
+ res.series.map(function (d) {
+  return Math.max(d.cumPetrol, d.cumGas);
+ })
+)
+  ) * 1.08;
+ var maxYear = gboState.horizonYears;
+ function getX(yr) {
+  return padLeft + (yr / maxYear) * plotW;
+ }
+ function getY(val) {
+  return padTop + plotH - (val / maxVal) * plotH;
+ }
+ for (var i = 0; i <= 4; i++) {
+  var val = (maxVal / 4) * i;
+  var y = getY(val);
+  svg.appendChild(svgEl('line', { x1: padLeft, y1: y, x2: width - padRight, y2: y, class: 'svg-grid-line' }));
+  var txt = svgEl('text', { x: padLeft - 8, y: y + 4, 'text-anchor': 'end', class: 'svg-axis-label' });
+  txt.textContent = val >= 1000 ? Math.round(val / 1000) + ' тис.' : String(Math.round(val));
+  svg.appendChild(txt);
+ }
+ res.series.forEach(function (d) {
+  var tx = svgEl('text', {
+x: getX(d.year),
+y: height - 8,
+'text-anchor': 'middle',
+class: 'svg-axis-label',
+  });
+  tx.textContent = d.year + 'р';
+  svg.appendChild(tx);
+ });
+ var petrolPath = res.series
+  .map(function (d, idx) {
+return (idx === 0 ? 'M ' : 'L ') + getX(d.year).toFixed(1) + ' ' + getY(d.cumPetrol).toFixed(1);
+  })
+  .join(' ');
+ var gasPath = res.series
+  .map(function (d, idx) {
+return (idx === 0 ? 'M ' : 'L ') + getX(d.year).toFixed(1) + ' ' + getY(d.cumGas).toFixed(1);
+  })
+  .join(' ');
+ svg.appendChild(
+  svgEl('path', { d: petrolPath, fill: 'none', stroke: '#f59e0b', 'stroke-width': 2.75, 'stroke-linecap': 'round' })
+ );
+ svg.appendChild(
+  svgEl('path', { d: gasPath, fill: 'none', stroke: '#0284c7', 'stroke-width': 2.75, 'stroke-linecap': 'round' })
+ );
+ res.series.forEach(function (d) {
+  svg.appendChild(svgEl('circle', { cx: getX(d.year), cy: getY(d.cumPetrol), r: 3.5, fill: '#f59e0b' }));
+  svg.appendChild(svgEl('circle', { cx: getX(d.year), cy: getY(d.cumGas), r: 3.5, fill: '#0284c7' }));
+  var hit = svgEl('rect', {
+x: getX(d.year) - plotW / (maxYear * 2),
+y: padTop,
+width: plotW / maxYear,
+height: plotH,
+fill: 'transparent',
+style: 'cursor: crosshair',
+  });
+  hit.addEventListener('mouseenter', function () {
+hoveredGboYear = d.year;
+renderGboHoverBar(res.series);
+  });
+  svg.appendChild(hit);
+ });
+ if (res.paybackYears > 0 && res.paybackYears <= maxYear) {
+  var pbX = getX(res.paybackYears);
+  var pbY = getY(((res.paybackYears * gboState.annualMileage) / 100) * res.petrolCost100);
+  svg.appendChild(
+svgEl('line', {
+ x1: pbX,
+ y1: pbY,
+ x2: pbX,
+ y2: padTop + plotH,
+ stroke: '#10b981',
+ 'stroke-width': 1.5,
+ 'stroke-dasharray': '4 4',
+})
+  );
+  svg.appendChild(
+svgEl('circle', {
+ cx: pbX,
+ cy: pbY,
+ r: 5.5,
+ fill: '#10b981',
+ stroke: 'var(--bg-surface)',
+ 'stroke-width': 2,
+})
+  );
+  var pbLbl = svgEl('text', {
+x: pbX + (res.paybackYears > maxYear * 0.75 ? -10 : 10),
+y: pbY - 10,
+'text-anchor': res.paybackYears > maxYear * 0.75 ? 'end' : 'start',
+'font-size': 11,
+'font-weight': 700,
+fill: '#10b981',
+  });
+  pbLbl.textContent = 'Окупність: ' + formatDec(res.paybackYears, 1) + ' р.';
+  svg.appendChild(pbLbl);
+ }
+ svg.onmouseleave = function () {
+  hoveredGboYear = null;
+  renderGboHoverBar(res.series);
+ };
+ renderGboHoverBar(res.series);
+}
+document.querySelectorAll('[data-gbo-preset]').forEach(function (btn) {
+ btn.addEventListener('click', function () {
+  var type = btn.getAttribute('data-gbo-preset');
+  if (type === 'upg') {
+gboState.petrolPrice = 79.9;
+gboState.gasPrice = 59.9;
+  } else if (type === 'old') {
+gboState.petrolPrice = 90.0;
+gboState.gasPrice = 47.0;
+  } else {
+gboState.gasPrice = Number((gboState.petrolPrice * 0.75).toFixed(1));
+  }
+  syncGboInputs();
+  renderGbo();
+ });
+});
+document.getElementById('gbo-reset').addEventListener('click', function () {
+ gboState = Object.assign({}, DEFAULT_GBO_STATE);
+ isBasePetrolManual = false;
+ syncGboInputs();
+ renderGbo();
+});
+bindNumberRangePair('gbo-petrol-price', 'gbo-petrol-price-range', 20, 200, 'accent', function (v) {
+ gboState.petrolPrice = v;
+ renderGbo();
+});
+bindNumberRangePair('gbo-gas-price', 'gbo-gas-price-range', 15, 150, 'sky', function (v) {
+ gboState.gasPrice = v;
+ renderGbo();
+});
+bindNumberRangePair('gbo-cost', 'gbo-cost-range', 10000, 80000, 'accent', function (v) {
+ gboState.gboCost = v;
+ renderGbo();
+});
+bindNumberRangePair('gbo-annual-mileage', 'gbo-annual-mileage-range', 2000, 100000, 'accent', function (v) {
+ gboState.annualMileage = v;
+ renderGbo();
+});
+var gboCityShareRange = document.getElementById('gbo-city-share');
+gboCityShareRange.addEventListener('input', function () {
+ var v = parseFloat(gboCityShareRange.value);
+ gboState.cityShare = 100 - v;
+ setSliderFill(gboCityShareRange, v, 'accent');
+ if (!isBasePetrolManual) {
+  var base = Number((8.8 - (8.8 - 5.5) * (v / 100)).toFixed(2));
+  gboState.basePetrolCons = base;
+  document.getElementById('gbo-base-cons').value = String(base);
+ }
+ renderGbo();
+});
+document.getElementById('gbo-base-cons').addEventListener('input', function (e) {
+ var v = parseFloat(e.target.value);
+ if (!Number.isNaN(v) && v > 0) {
+  isBasePetrolManual = true;
+  gboState.basePetrolCons = v;
+  renderGbo();
+ }
+});
+document.getElementById('gbo-overcons').addEventListener('input', function (e) {
+ var v = parseFloat(e.target.value);
+ if (!Number.isNaN(v)) {
+  gboState.gasOverconsumption = v;
+  renderGbo();
+ }
+});
+document.getElementById('gbo-warmup').addEventListener('input', function (e) {
+ var v = parseFloat(e.target.value);
+ if (!Number.isNaN(v) && v >= 0) {
+  gboState.warmupPetrol = v;
+  renderGbo();
+ }
+});
+document.getElementById('gbo-inc-reg').addEventListener('change', function (e) {
+ gboState.includeRegistration = e.target.checked;
+ renderGbo();
+});
+document.getElementById('gbo-inc-maint').addEventListener('change', function (e) {
+ gboState.includeMaintenance = e.target.checked;
+ renderGbo();
+});
+document.getElementById('gbo-inc-spark').addEventListener('change', function (e) {
+ gboState.includeSparkPlugs = e.target.checked;
+ renderGbo();
+});
+syncGboInputs();
+renderTrip();
+renderTco();
+renderGbo();
+})();
+  </script>
+ </body>
+</html>
